@@ -1,0 +1,29 @@
+{
+  "brand": "ftooling",
+  "palette": {
+    "dark": {
+      "bg": "#090d12",
+      "bg_alt": "#0f151d",
+      "bg_soft": "#131c26",
+      "border": "#1e2b38",
+      "text_primary": "#d7e0ea",
+      "text_secondary": "#9fb1c2",
+      "accent": "#58c4dc",
+      "signal_crimson": "#ff4d4d",
+      "plate": "#0b0e14",
+      "mark_foreground": "#f4f5f7"
+    },
+    "light": {
+      "bg": "#f4f7fa",
+      "bg_alt": "#ffffff",
+      "bg_soft": "#f7fafc",
+      "border": "#d8e2ea",
+      "text_primary": "#18232e",
+      "text_secondary": "#3d5165",
+      "accent": "#0f7f96",
+      "signal_crimson": "#c02f3a",
+      "plate": "#f4f5f7",
+      "mark_foreground": "#12151c"
+    }
+  }
+}
