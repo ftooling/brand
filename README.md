@@ -11,10 +11,14 @@
 
 ## Contents
 
-- `marks/` — canonical plain `f` parent SVG marks (`f-mark.svg`, `f-mark-light.svg`, `f-mark-on-dark.svg`, `f-mark-on-light.svg`), 32-bit RGBA PNG exports, and multi-resolution `favicon.ico`.
-- `tokens/` — Obsidian Dark and Paper Light CSS and JSON design tokens (`colors.json`, `theme.css`).
-- `GUIDELINES.md` — geometry, contrast, and transparent-corner invariants.
-- `scripts/check-assets.sh` — CI gate verifying SVG syntax and transparent RGBA corners (`alpha = 0`).
+- `marks/`: canonical plain `f` parent SVG marks (`f-mark.svg`, `f-mark-light.svg`, `f-mark-on-dark.svg`, `f-mark-on-light.svg`), 32-bit RGBA PNG exports, and multi-resolution `favicon.ico`.
+- `tokens/`: Obsidian Dark and Paper Light CSS and JSON design tokens (`colors.json`, `theme.css`).
+- `GUIDELINES.md`: geometry, contrast, and transparent-corner invariants.
+- `scripts/check-assets.sh`: CI gate verifying SVG syntax and transparent RGBA corners (`alpha = 0`).
+
+## Wordmark
+
+The formal wordmarks are `ftooling` and `fcode`. Hovering the wordmark on the website, org profile, Desktop app, or TUI reveals the playful `f*cktooling` and `f*ckcode` spellings. Binaries, package IDs, URLs, and DNS records stay on the formal spelling. Never ship the double-c typo (`f*ccode` or `f*ccotooling`).
 
 ## License
 
