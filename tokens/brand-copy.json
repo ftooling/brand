@@ -13,10 +13,19 @@
   "wordmark": {
     "contract": "formal-by-default with zero-layout-shift playful reveal; header and footer ftooling marks link to the locale home, fcode links to docs, blueprint marks toggle in place",
     "playful_prefix": "f*ck",
-    "reveal": ["hover", "focus-visible", "click"],
+    "reveal": [
+      "hover",
+      "focus-visible",
+      "click"
+    ],
     "layout_shift_px": 0,
     "reduced_motion": "disable opacity transition, keep both faces readable and toggle functional",
-    "forbidden": ["f*ccode", "f*ccotooling", "f*ccmath", "f*ccsecurity"],
+    "forbidden": [
+      "f*ccode",
+      "f*ccotooling",
+      "f*ccmath",
+      "f*ccsecurity"
+    ],
     "formal_surfaces": [
       "binaries",
       "package ids",
@@ -102,7 +111,12 @@
     }
   ],
   "voice": {
-    "attributes": ["direct", "technical", "evidence-first", "dry humor"],
+    "attributes": [
+      "direct",
+      "technical",
+      "evidence-first",
+      "dry humor"
+    ],
     "banned_phrases": [
       "revolutionary",
       "supercharge",
@@ -117,5 +131,219 @@
       "seamless",
       "cutting-edge"
     ]
+  },
+  "social": {
+    "schema_version": 1,
+    "defaults": {
+      "theme": "dark",
+      "locale": "en"
+    },
+    "variants": {
+      "og": {
+        "width": 1200,
+        "height": 630,
+        "dir": "social"
+      },
+      "github": {
+        "width": 1280,
+        "height": 640,
+        "dir": "social"
+      },
+      "announce-16x9": {
+        "width": 1200,
+        "height": 675,
+        "dir": "social/announcements"
+      },
+      "announce-square": {
+        "width": 1080,
+        "height": 1080,
+        "dir": "social/announcements"
+      }
+    },
+    "limits": {
+      "min_bytes": 12000,
+      "max_bytes": 300000,
+      "github_max_bytes": 500000
+    },
+    "labels": {
+      "status": {
+        "active": {
+          "en": "PARENT ORG",
+          "tr": "ÇATI KURULUŞ"
+        },
+        "shipped": {
+          "en": "SHIPPED",
+          "tr": "YAYINDA"
+        },
+        "blueprint": {
+          "en": "BLUEPRINT",
+          "tr": "TASLAK"
+        }
+      },
+      "announce": {
+        "status": {
+          "en": "STATUS",
+          "tr": "DURUM"
+        },
+        "release": {
+          "en": "RELEASE",
+          "tr": "SÜRÜM"
+        }
+      }
+    },
+    "products": {
+      "ftooling": {
+        "domain": "ftooling.dev",
+        "repo": "github.com/ftooling",
+        "eyebrow": {
+          "en": "LOCAL-FIRST RUST TOOLS",
+          "tr": "YEREL ÖNCELİKLİ RUST ARAÇLARI"
+        },
+        "headline": {
+          "en": [
+            "Autonomous agent tools",
+            "for the hard verticals."
+          ],
+          "tr": [
+            "Zorlu alanlar için",
+            "otonom ajan araçları."
+          ]
+        },
+        "sub": {
+          "en": "One native Rust core. fcode is shipped; fmath and fsecurity are in design.",
+          "tr": "Tek yerel Rust çekirdeği. fcode yayında; fmath ve fsecurity tasarım aşamasında."
+        },
+        "facts": {
+          "en": [
+            "Native Rust core",
+            "Local-first",
+            "AGPL-3.0-or-later"
+          ],
+          "tr": [
+            "Yerel Rust çekirdeği",
+            "Önce yerel",
+            "AGPL-3.0-or-later"
+          ]
+        },
+        "alt": {
+          "en": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fmath and fsecurity are in design.",
+          "tr": "ftooling kartı: Zorlu alanlar için otonom ajan araçları. Tek yerel Rust çekirdeği; fcode yayında, fmath ve fsecurity tasarım aşamasında."
+        }
+      },
+      "fcode": {
+        "domain": "ftooling.dev/fcode",
+        "repo": "github.com/ftooling/fcode",
+        "eyebrow": {
+          "en": "NATIVE RUST CODING AGENT",
+          "tr": "YEREL RUST KODLAMA AJANI"
+        },
+        "headline": {
+          "en": [
+            "One daemon.",
+            "Every front end."
+          ],
+          "tr": [
+            "Tek daemon.",
+            "Tüm istemciler."
+          ]
+        },
+        "sub": {
+          "en": "CLI, Ratatui TUI, Tauri v2 desktop, MCP, ACP, and built-in /swarm in native Rust.",
+          "tr": "CLI, Ratatui TUI, Tauri v2 masaüstü, MCP, ACP ve yerleşik /swarm tek yerel Rust motorunda."
+        },
+        "facts": {
+          "en": [
+            "330+ providers",
+            "Linux / macOS / Windows",
+            "AGPL-3.0-or-later"
+          ],
+          "tr": [
+            "330+ sağlayıcı",
+            "Linux / macOS / Windows",
+            "AGPL-3.0-or-later"
+          ]
+        },
+        "alt": {
+          "en": "fcode card: One daemon. Every front end. Native Rust coding agent with CLI, Ratatui TUI, Tauri v2 desktop, MCP, ACP, and built-in /swarm.",
+          "tr": "fcode kartı: Tek daemon. Tüm istemciler. CLI, Ratatui TUI, Tauri v2 masaüstü, MCP, ACP ve yerleşik /swarm içeren yerel Rust kodlama ajanı."
+        }
+      },
+      "fmath": {
+        "domain": "ftooling.dev",
+        "repo": "github.com/ftooling",
+        "eyebrow": {
+          "en": "FORMAL VERIFICATION TOOL",
+          "tr": "BİÇİMSEL DOĞRULAMA ARACI"
+        },
+        "headline": {
+          "en": [
+            "Proof states.",
+            "QED clarity."
+          ],
+          "tr": [
+            "Kanıt durumları.",
+            "QED netliği."
+          ]
+        },
+        "sub": {
+          "en": "Lean 4 proof states, QED checks, and spec-to-proof loops on the planned native core. Blueprint only; no public binary yet.",
+          "tr": "Lean 4 kanıt durumları, QED kontrolleri ve spesifikasyondan kanıta döngüler. Yalnızca taslak; herkese açık ikili yok."
+        },
+        "facts": {
+          "en": [
+            "Lean 4",
+            "In design",
+            "No public binary"
+          ],
+          "tr": [
+            "Lean 4",
+            "Tasarım aşamasında",
+            "Herkese açık ikili yok"
+          ]
+        },
+        "alt": {
+          "en": "fmath card stamped BLUEPRINT: Proof states. QED clarity. Lean 4 proof states and spec-to-proof loops on the planned native core. No public binary yet.",
+          "tr": "TASLAK damgalı fmath kartı: Kanıt durumları. QED netliği. Planlanan yerel çekirdekte Lean 4 kanıt durumları ve kanıta döngüler. Henüz herkese açık ikili yok."
+        }
+      },
+      "fsecurity": {
+        "domain": "ftooling.dev",
+        "repo": "github.com/ftooling",
+        "eyebrow": {
+          "en": "SECURITY AUDIT TOOL",
+          "tr": "GÜVENLİK DENETİMİ ARACI"
+        },
+        "headline": {
+          "en": [
+            "Focused audits.",
+            "Scope guard."
+          ],
+          "tr": [
+            "Odaklı denetimler.",
+            "Kapsam koruması."
+          ]
+        },
+        "sub": {
+          "en": "Scoped recon, focused audit passes, and guardrails that stay inside scope. Blueprint only; no public binary yet.",
+          "tr": "Belirlenen kapsamda keşif, odaklı denetim turları ve sınır dışına çıkmayan koruma hatları. Yalnızca taslak; herkese açık ikili yok."
+        },
+        "facts": {
+          "en": [
+            "Scoped recon",
+            "In design",
+            "No public binary"
+          ],
+          "tr": [
+            "Kapsam içi keşif",
+            "Tasarım aşamasında",
+            "Herkese açık ikili yok"
+          ]
+        },
+        "alt": {
+          "en": "fsecurity card stamped BLUEPRINT: Focused audits. Scope guard. Scoped recon and audit passes that stay inside scope. No public binary yet.",
+          "tr": "TASLAK damgalı fsecurity kartı: Odaklı denetimler. Kapsam koruması. Belirlenen kapsamda keşif ve sınır dışına çıkmayan koruma hatları. Henüz herkese açık ikili yok."
+        }
+      }
+    }
   }
 }

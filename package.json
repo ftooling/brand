@@ -1,0 +1,16 @@
+{
+  "name": "ftooling-brand",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Canonical brand system, marks, tokens, fonts, and social preview factory for ftooling.",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "social:generate": "node scripts/generate-social.mjs",
+    "social:all": "node scripts/generate-social.mjs --all",
+    "social:check": "node scripts/generate-social.mjs --check"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

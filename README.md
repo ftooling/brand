@@ -7,7 +7,7 @@
 
 <h1 align="center">ftooling/brand</h1>
 
-<p align="center">Canonical brand system, product marks, RGBA icons, and design tokens for <a href="https://ftooling.dev">ftooling</a> and its verticals.</p>
+<p align="center">Canonical brand system, product marks, RGBA icons, self-hosted fonts, design tokens, and social preview factory for <a href="https://ftooling.dev">ftooling</a> and its verticals.</p>
 
 ## Brand family
 
@@ -23,14 +23,17 @@
 ## Contents
 
 - `marks/`: canonical parent `f` marks (`f-mark*.svg`), the three product mark families (`<slug>-mark*.svg`), 32-bit RGBA PNG exports, and multi-resolution `favicon.ico` sets.
+- `fonts/`: self-hosted Archivo variable and IBM Plex Mono woff2 files (latin and latin-ext) with SIL OFL licenses.
 - `tokens/tokens.css`: Obsidian Dark (default) and Bone Light tokens, typography scale, spacing, radii, hairline, and product accent scopes.
 - `tokens/colors.json`: machine-readable palette, product accents, typography, radii, and contrast notes.
-- `tokens/brand-copy.json`: wordmark contract, product copy, statuses, mark paths, and banned hype phrases.
+- `tokens/brand-copy.json`: wordmark contract, product copy, statuses, mark paths, banned hype phrases, and the `social` card contract.
 - `tokens/theme.css`: compatibility entry point that imports `tokens/tokens.css`.
+- `social/`: generated Open Graph cards (`1200x630`), GitHub repository social previews (`1280x640`), announcement templates under `social/announcements/` (`1200x675` and `1080x1080`), and `social/manifest.json`.
 - `scripts/generate-marks.py`: deterministic SVG generator for the product mark family (`--check` verifies drift).
 - `scripts/render-rasters.sh`: renders product PNG and ICO exports from the canonical on-dark SVGs.
-- `scripts/verify-brand.py`: checks square SVGs, token and copy agreement, required assets, wordmark pairs, and zero em-dashes.
-- `scripts/check-assets.sh`: CI gate that runs the generator check, contract checks, and ImageMagick RGBA corner checks.
+- `scripts/generate-social.mjs`: config-driven Playwright generator for every social and URL preview card.
+- `scripts/verify-brand.py`: checks square SVGs, token and copy agreement, required assets, social contract and manifest, wordmark pairs, banned phrases, and zero em-dashes.
+- `scripts/check-assets.sh`: CI gate that runs the generator check, contract checks, ImageMagick RGBA corner checks, and social card dimension, integrity, size, and contrast checks.
 
 ## Use the tokens
 
@@ -40,19 +43,67 @@
 
 Or copy `tokens/tokens.css` into a site build. Dark is the default on `:root`; add `data-theme="light"` (or class `light`) for Bone Light. Product accent scopes use `data-product="ftooling" | "fcode" | "fmath" | "fsecurity"`.
 
+## Social and URL preview factory
+
+One contract drives every card: `tokens/brand-copy.json` (`social` block) plus `tokens/colors.json`, canonical marks, and `fonts/`. Layout, fitting, contrast, and naming live in `scripts/generate-social.mjs`. Adding a future product needs product tokens and `social.products.<slug>` copy only; no layout changes.
+
+Requirements: Node 22+ and Playwright Chromium. Fonts are vendored, so rendering needs no network access.
+
+```bash
+pnpm install
+pnpm exec playwright install chromium   # once per machine if the browser is missing
+pnpm social:all                         # regenerate the committed suite and manifest
+pnpm social:check                       # validate contract, committed files, and manifest
+```
+
+Single-card CLI:
+
+```bash
+node scripts/generate-social.mjs --product fcode --locale tr --variant og
+node scripts/generate-social.mjs --product fcode --locale en --theme light --variant announce-16x9 --tag v1.1.0
+node scripts/generate-social.mjs --product fmath --locale en --variant announce-square
+node scripts/generate-social.mjs --help
+```
+
+| Option | Values | Meaning |
+| :--- | :--- | :--- |
+| `--all` | flag | Default suite: 8 OG cards, 4 GitHub cards, 3 announcement samples, and `social/manifest.json` |
+| `--product` | `ftooling`, `fcode`, `fmath`, `fsecurity`, or any future slug in tokens | Product contract |
+| `--locale` | `en`, `tr` | Copy locale and Turkish diacritics |
+| `--theme` | `dark` (default), `light` | Obsidian Dark or Bone Light surface and on-light marks |
+| `--variant` | `og`, `github`, `announce-16x9`, `announce-square` | Canvas size and layout |
+| `--tag` | text such as `v1.1.0` | Announcement release tag; replaces the status label and names the file `<product>-<tag>-<locale>.png` |
+| `--out` | directory | Override output directory (defaults to the variant directory in tokens) |
+| `--name` | basename | Override output basename without `.png` |
+| `--check` | flag | Fail if the contract, committed cards, or manifest are out of sync |
+
+Committed suite (all under 300 KB, PNG, opaque surface):
+
+| File | Size | Purpose |
+| :--- | :--- | :--- |
+| `social/<slug>-og-en.png`, `social/<slug>-og-tr.png` | `1200x630` | Open Graph and URL previews for `ftooling`, `fcode`, `fmath`, `fsecurity` in EN and TR |
+| `social/<slug>-github-social.png` | `1280x640` | GitHub repository Settings -> Social preview for each product |
+| `social/announcements/fcode-announce-16x9-en.png` | `1200x675` | 16:9 announcement template sample |
+| `social/announcements/fsecurity-announce-square-tr.png` | `1080x1080` | Square announcement template sample with `TASLAK` stamp |
+| `social/announcements/fmath-announce-square-en-light.png` | `1080x1080` | Square announcement template sample in Bone Light with `BLUEPRINT` stamp |
+| `social/manifest.json` | JSON | Deterministic index of product, locale, theme, variant, dimensions, bytes, sha256, and alt text |
+
+Blueprint products (`fmath`, `fsecurity`) are always stamped `BLUEPRINT` in English and `TASLAK` in Turkish. Alt text for every card is available at `social.products.<slug>.alt[locale]`. Do not commit version-specific release cards that go stale; render them with `--tag` on release day. See [GUIDELINES.md](GUIDELINES.md) for safe zones, typography, theme, and cache-busting rules.
+
 ## Regenerate assets
 
 ```bash
 python3 scripts/generate-marks.py
 bash scripts/render-rasters.sh
+pnpm social:all
 bash scripts/check-assets.sh
 ```
 
 ## Wordmark
 
-Formal wordmarks are `ftooling`, `fcode`, `fmath`, and `fsecurity`. Hovering, focusing, or clicking the wordmark reveals the playful `f*ck` spelling with zero layout shift. Header and footer `ftooling` wordmarks link to the active locale home (`/` or `/tr/`) and smooth-scroll to top when already there. The `fcode` wordmark links to `https://ftooling.dev/fcode/`; blueprint wordmarks stay in-place toggles with no fabricated links. Only the pairs listed in `tokens/brand-copy.json` are valid. Binaries, package IDs, URLs, installers, and DNS stay on the formal spelling.
+Formal wordmarks are `ftooling`, `fcode`, `fmath`, and `fsecurity`. Hovering, focusing, or clicking the wordmark reveals the playful `f*ck` spelling with zero layout shift. Header and footer `ftooling` wordmarks link to the active locale home (`/` or `/tr/`) and smooth-scroll to top when already there. The `fcode` wordmark links to `https://ftooling.dev/fcode/`; blueprint wordmarks stay in-place toggles with no fabricated links. Only the pairs listed in `tokens/brand-copy.json` are valid. Binaries, package IDs, URLs, installers, DNS, social cards, and search metadata stay on the formal spelling.
 
-See [GUIDELINES.md](GUIDELINES.md) for geometry, contrast, typography, and anti-slop rules.
+See [GUIDELINES.md](GUIDELINES.md) for geometry, contrast, typography, social preview rules, and anti-slop rules.
 
 ## License
 
