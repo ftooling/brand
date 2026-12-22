@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "organization": {
+    "name": "ftooling",
+    "playful": "f*cktooling",
+    "url": "https://ftooling.dev/",
+    "github": "https://github.com/ftooling",
+    "brand_repo": "https://github.com/ftooling/brand",
+    "license": "AGPL-3.0-or-later",
+    "contact": "hello@ftooling.dev",
+    "security": "security@ftooling.dev"
+  },
+  "wordmark": {
+    "contract": "formal-by-default with zero-layout-shift playful reveal",
+    "playful_prefix": "f*ck",
+    "reveal": ["hover", "focus-visible", "click"],
+    "layout_shift_px": 0,
+    "reduced_motion": "disable opacity transition, keep both faces readable and toggle functional",
+    "forbidden": ["f*ccode", "f*ccotooling", "f*ccmath", "f*ccsecurity"],
+    "formal_surfaces": [
+      "binaries",
+      "package ids",
+      "repository names",
+      "urls",
+      "dns records",
+      "install commands",
+      "search metadata"
+    ]
+  },
+  "products": [
+    {
+      "slug": "ftooling",
+      "formal": "ftooling",
+      "playful": "f*cktooling",
+      "kind": "organization",
+      "status": "active",
+      "accent": "Signal Red",
+      "accent_hex": "#E5484D",
+      "meaning": {
+        "en": "Parent organization: raw, high-contrast, local-first engineering foundation.",
+        "tr": "Çatı kuruluş: ham, yüksek kontrastlı, yerel öncelikli mühendislik temeli."
+      },
+      "mark_on_dark": "marks/f-mark-on-dark.svg",
+      "mark_on_light": "marks/f-mark-on-light.svg",
+      "favicon": "marks/favicon.ico",
+      "url": "https://ftooling.dev/",
+      "repo": "https://github.com/ftooling/brand"
+    },
+    {
+      "slug": "fcode",
+      "formal": "fcode",
+      "playful": "f*ckcode",
+      "kind": "product",
+      "status": "shipped",
+      "accent": "Signal Red",
+      "accent_hex": "#E5484D",
+      "meaning": {
+        "en": "Native Rust coding-agent workbench: compiler heat, surgical diffs, and speed.",
+        "tr": "Yerel Rust kodlama ajanı atölyesi: derleyici harı, cerrahi diff ve hız."
+      },
+      "mark_on_dark": "marks/fcode-mark-on-dark.svg",
+      "mark_on_light": "marks/fcode-mark-on-light.svg",
+      "favicon": "marks/fcode-favicon.ico",
+      "url": "https://ftooling.dev/fcode/",
+      "repo": "https://github.com/ftooling/fcode"
+    },
+    {
+      "slug": "fmath",
+      "formal": "fmath",
+      "playful": "f*ckmath",
+      "kind": "product",
+      "status": "blueprint",
+      "accent": "Proof Cobalt",
+      "accent_hex": "#3B82F6",
+      "meaning": {
+        "en": "Formal verification workbench: Lean 4 proof states, QED clarity, and analytical precision.",
+        "tr": "Biçimsel doğrulama atölyesi: Lean 4 kanıt durumları, QED netliği ve analitik kesinlik."
+      },
+      "mark_on_dark": "marks/fmath-mark-on-dark.svg",
+      "mark_on_light": "marks/fmath-mark-on-light.svg",
+      "favicon": "marks/fmath-favicon.ico",
+      "url": "https://ftooling.dev/#verticals",
+      "repo": "https://github.com/ftooling"
+    },
+    {
+      "slug": "fsecurity",
+      "formal": "fsecurity",
+      "playful": "f*cksecurity",
+      "kind": "product",
+      "status": "blueprint",
+      "accent": "Signal Amber",
+      "accent_hex": "#F59E0B",
+      "meaning": {
+        "en": "Security audit workbench: high-voltage audit, scope guard, and precision recon without Matrix-green cliches.",
+        "tr": "Güvenlik denetimi atölyesi: yüksek gerilim denetim, kapsam koruması ve Matrix yeşili klişeleri olmadan hassas keşif."
+      },
+      "mark_on_dark": "marks/fsecurity-mark-on-dark.svg",
+      "mark_on_light": "marks/fsecurity-mark-on-light.svg",
+      "favicon": "marks/fsecurity-favicon.ico",
+      "url": "https://ftooling.dev/#verticals",
+      "repo": "https://github.com/ftooling"
+    }
+  ],
+  "voice": {
+    "attributes": ["direct", "technical", "evidence-first", "dry humor"],
+    "banned_phrases": [
+      "revolutionary",
+      "supercharge",
+      "unleash",
+      "unlock",
+      "empower",
+      "leverage",
+      "next-gen",
+      "ai magic",
+      "game-changer",
+      "world-class",
+      "seamless",
+      "cutting-edge"
+    ]
+  }
+}

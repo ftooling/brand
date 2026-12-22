@@ -1,24 +1,5 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /* Copyright (C) 2026 Furkan Köykıran */
 
-:root {
-  --ft-bg: #f4f7fa;
-  --ft-bg-alt: #ffffff;
-  --ft-bg-soft: #f7fafc;
-  --ft-border: #d8e2ea;
-  --ft-text-1: #18232e;
-  --ft-text-2: #3d5165;
-  --ft-brand: #0f7f96;
-  --ft-signal: #c02f3a;
-}
-
-.dark {
-  --ft-bg: #090d12;
-  --ft-bg-alt: #0f151d;
-  --ft-bg-soft: #131c26;
-  --ft-border: #1e2b38;
-  --ft-text-1: #d7e0ea;
-  --ft-text-2: #9fb1c2;
-  --ft-brand: #58c4dc;
-  --ft-signal: #ff4d4d;
-}
+/* Compatibility entry point. Prefer tokens/tokens.css for new consumers. */
+@import url("./tokens.css");
