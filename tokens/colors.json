@@ -1,29 +1,114 @@
 {
+  "schema_version": 2,
   "brand": "ftooling",
+  "surfaces": {
+    "dark": "Obsidian Dark",
+    "light": "Bone Light"
+  },
   "palette": {
     "dark": {
       "bg": "#090d12",
-      "bg_alt": "#0f151d",
-      "bg_soft": "#131c26",
-      "border": "#1e2b38",
-      "text_primary": "#d7e0ea",
-      "text_secondary": "#9fb1c2",
-      "accent": "#58c4dc",
-      "signal_crimson": "#ff4d4d",
+      "bg_alt": "#0e141b",
+      "bg_soft": "#131b24",
+      "border": "#1e2935",
+      "border_strong": "#2c3a4a",
+      "text_primary": "#f4f5f7",
+      "text_secondary": "#a3b0be",
+      "text_tertiary": "#7c8a99",
+      "accent": "#e5484d",
+      "accent_ink": "#ff6b70",
+      "accent_soft": "rgba(229, 72, 77, 0.14)",
+      "accent_contrast": "#0b0e14",
       "plate": "#0b0e14",
-      "mark_foreground": "#f4f5f7"
+      "mark_foreground": "#f4f5f7",
+      "grid_line": "rgba(244, 245, 247, 0.06)",
+      "selection": "rgba(229, 72, 77, 0.3)"
     },
     "light": {
-      "bg": "#f4f7fa",
+      "bg": "#f4f5f7",
       "bg_alt": "#ffffff",
-      "bg_soft": "#f7fafc",
-      "border": "#d8e2ea",
-      "text_primary": "#18232e",
-      "text_secondary": "#3d5165",
-      "accent": "#0f7f96",
-      "signal_crimson": "#c02f3a",
+      "bg_soft": "#eceef1",
+      "border": "#d5dbe2",
+      "border_strong": "#b6c0cb",
+      "text_primary": "#12151c",
+      "text_secondary": "#3f4a56",
+      "text_tertiary": "#56616d",
+      "accent": "#e5484d",
+      "accent_ink": "#c42b33",
+      "accent_soft": "rgba(196, 43, 51, 0.12)",
+      "accent_contrast": "#ffffff",
       "plate": "#f4f5f7",
-      "mark_foreground": "#12151c"
+      "mark_foreground": "#12151c",
+      "grid_line": "rgba(18, 21, 28, 0.08)",
+      "selection": "rgba(196, 43, 51, 0.18)"
     }
+  },
+  "products": {
+    "ftooling": {
+      "accent_name": "Signal Red",
+      "accent": "#e5484d",
+      "accent_ink_dark": "#ff6b70",
+      "accent_ink_light": "#c42b33",
+      "accent_soft_dark": "rgba(229, 72, 77, 0.14)",
+      "accent_soft_light": "rgba(196, 43, 51, 0.12)"
+    },
+    "fcode": {
+      "accent_name": "Signal Red",
+      "accent": "#e5484d",
+      "accent_ink_dark": "#ff6b70",
+      "accent_ink_light": "#c42b33",
+      "accent_soft_dark": "rgba(229, 72, 77, 0.14)",
+      "accent_soft_light": "rgba(196, 43, 51, 0.12)"
+    },
+    "fmath": {
+      "accent_name": "Proof Cobalt",
+      "accent": "#3b82f6",
+      "accent_ink_dark": "#6ba3ff",
+      "accent_ink_light": "#1d5fd0",
+      "accent_soft_dark": "rgba(59, 130, 246, 0.16)",
+      "accent_soft_light": "rgba(29, 95, 208, 0.12)"
+    },
+    "fsecurity": {
+      "accent_name": "Signal Amber",
+      "accent": "#f59e0b",
+      "accent_ink_dark": "#fbb43b",
+      "accent_ink_light": "#b45309",
+      "accent_soft_dark": "rgba(245, 158, 11, 0.16)",
+      "accent_soft_light": "rgba(180, 83, 9, 0.12)"
+    }
+  },
+  "typography": {
+    "display": "\"Archivo\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "body": "\"Archivo\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+    "mono": "\"IBM Plex Mono\", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    "weights": {
+      "regular": 400,
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800
+    }
+  },
+  "radii": {
+    "xs": "2px",
+    "sm": "4px",
+    "md": "8px",
+    "pill": "999px",
+    "mark_plate_ratio": 0.18
+  },
+  "hairline": "1px",
+  "contrast_notes": {
+    "dark_ink_on_bg": "17.86:1",
+    "dark_ink_secondary_on_bg": "8.82:1",
+    "dark_accent_base_on_bg": "4.98:1",
+    "dark_accent_ink_on_bg": "7.04:1",
+    "dark_accent_contrast_on_base": "4.94:1",
+    "dark_cobalt_base_on_bg": "5.30:1",
+    "dark_amber_base_on_bg": "9.07:1",
+    "light_ink_on_bg": "16.74:1",
+    "light_ink_secondary_on_bg": "8.28:1",
+    "light_accent_ink_on_bg": "5.15:1",
+    "light_cobalt_ink_on_bg": "5.35:1",
+    "light_amber_ink_on_bg": "4.60:1"
   }
 }
