@@ -14,9 +14,9 @@
 | Product | Playful wordmark | Accent | Status | Role |
 | :--- | :--- | :--- | :--- | :--- |
 | `ftooling` | `f*cktooling` | Obsidian & Bone White + Signal Red `#E5484D` | active | Parent organization: raw, high-contrast, local-first engineering foundation |
-| `fcode` | `f*ckcode` | Signal Red `#E5484D` | shipped | Native Rust coding-agent workbench: compiler heat, surgical diffs, speed |
-| `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | blueprint | Formal verification workbench: Lean 4 proof states, QED clarity, analytical precision |
-| `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | blueprint | Security audit workbench: high-voltage audit, scope guard, precision recon |
+| `fcode` | `f*ckcode` | Signal Red `#E5484D` | shipped | Native Rust coding agent: surgical diffs, speed, compiler heat |
+| `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | blueprint | Formal verification tool: Lean 4 proof states, QED clarity, analytical precision |
+| `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | blueprint | Security audit tool: focused audit passes, scope guard, precision recon |
 
 `fcode` is the only shipped product. `fmath` and `fsecurity` are public blueprint milestones on the same planned native substrate. Never present them as available binaries.
 
@@ -50,7 +50,7 @@ bash scripts/check-assets.sh
 
 ## Wordmark
 
-Formal wordmarks are `ftooling`, `fcode`, `fmath`, and `fsecurity`. Hovering, focusing, or clicking the wordmark reveals the playful `f*ck` spelling with zero layout shift. Only the pairs listed in `tokens/brand-copy.json` are valid. Binaries, package IDs, URLs, installers, and DNS stay on the formal spelling.
+Formal wordmarks are `ftooling`, `fcode`, `fmath`, and `fsecurity`. Hovering, focusing, or clicking the wordmark reveals the playful `f*ck` spelling with zero layout shift. Header and footer `ftooling` wordmarks link to the active locale home (`/` or `/tr/`) and smooth-scroll to top when already there. The `fcode` wordmark links to `https://ftooling.dev/fcode/`; blueprint wordmarks stay in-place toggles with no fabricated links. Only the pairs listed in `tokens/brand-copy.json` are valid. Binaries, package IDs, URLs, installers, and DNS stay on the formal spelling.
 
 See [GUIDELINES.md](GUIDELINES.md) for geometry, contrast, typography, and anti-slop rules.
 

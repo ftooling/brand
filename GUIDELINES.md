@@ -7,9 +7,9 @@ Shared marks, tokens, typography, and voice for `ftooling` and every vertical (`
 | Product | Playful wordmark | Primary accent | Meaning and role | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | `ftooling` | `f*cktooling` | Obsidian & Bone White + Signal Red `#E5484D` | Parent organization: raw, high-contrast, local-first engineering foundation | active |
-| `fcode` | `f*ckcode` | Signal Red `#E5484D` | Canonical red-notched `f` mark: compiler heat, surgical diffs, speed | shipped |
-| `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | Formal verification workbench: Lean 4 proof states, QED clarity, analytical precision | blueprint |
-| `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | High-voltage audit, scope guard, precision recon. Deliberately avoids Matrix-green cliches | blueprint |
+| `fcode` | `f*ckcode` | Signal Red `#E5484D` | Native Rust coding agent: surgical diffs, speed, compiler heat | shipped |
+| `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | Formal verification tool: Lean 4 proof states, QED clarity, analytical precision | blueprint |
+| `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | Security audit tool: focused audit passes, scope guard, precision recon. Deliberately avoids Matrix-green cliches | blueprint |
 
 Honesty rule: only `fcode` is shipped. `fmath` and `fsecurity` are blueprint milestones without public binaries or repositories. Copy and interfaces must mark them as blueprint or in design.
 
@@ -101,6 +101,7 @@ Rules:
 - Respect `prefers-reduced-motion` by removing the transition while keeping both faces readable and the toggle functional.
 - Only the pairs listed in `tokens/brand-copy.json` are valid. The playful prefix is always `f*ck` followed by the formal tail, never a doubled `c` after the asterisk.
 - Binaries, package IDs, URLs, installers, DNS records, and search metadata always use the formal spelling.
+- Header and footer `ftooling` wordmarks link to the active locale home (`/` or `/tr/`) and smooth-scroll to top when already there. The `fcode` wordmark links to `https://ftooling.dev/fcode/`. Blueprint wordmarks are honest in-place toggles without fabricated repository links.
 
 ## Anti-AI-slop ban list
 

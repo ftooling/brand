@@ -30,6 +30,23 @@ EXPECTED_PRODUCTS = {
     "fsecurity": ("fsecurity", "f*cksecurity", "Signal Amber", "#f59e0b", "blueprint"),
 }
 
+BANNED_TR_PHRASES = (
+    "atölye",
+    "başsız",
+    "çapalı",
+    "derleyici harı",
+    "yüksek gerilim denetim",
+    "sevk edilir",
+    "yığının tamamı",
+    "hover’da yaramaz",
+    "hover'da yaramaz",
+    "kabuk",
+    "tasarım belirteçleri",
+    "alt bilgi gezinmesi",
+    "kanıt eğik çizgisi",
+    "denetim kaması",
+)
+
 CSS_VAR_MAP = {
     "bg": "--ft-bg",
     "bg_alt": "--ft-bg-alt",
@@ -134,6 +151,11 @@ def check_tokens(colors: dict, copy: dict) -> None:
     for key in ("banned_phrases", "attributes"):
         if not copy["voice"].get(key):
             fail(f"VOICE_MISSING: {key}")
+
+    copy_text = json.dumps(copy, ensure_ascii=False).lower()
+    for phrase in BANNED_TR_PHRASES:
+        if phrase in copy_text:
+            fail(f"BANNED_TR_PHRASE: brand-copy.json ({phrase})")
 
 
 def check_svg(path: Path) -> None:

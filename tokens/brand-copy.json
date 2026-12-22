@@ -11,7 +11,7 @@
     "security": "security@ftooling.dev"
   },
   "wordmark": {
-    "contract": "formal-by-default with zero-layout-shift playful reveal",
+    "contract": "formal-by-default with zero-layout-shift playful reveal; header and footer ftooling marks link to the locale home, fcode links to docs, blueprint marks toggle in place",
     "playful_prefix": "f*ck",
     "reveal": ["hover", "focus-visible", "click"],
     "layout_shift_px": 0,
@@ -55,8 +55,8 @@
       "accent": "Signal Red",
       "accent_hex": "#E5484D",
       "meaning": {
-        "en": "Native Rust coding-agent workbench: compiler heat, surgical diffs, and speed.",
-        "tr": "Yerel Rust kodlama ajanı atölyesi: derleyici harı, cerrahi diff ve hız."
+        "en": "Native Rust coding agent: surgical diffs, speed, and compiler heat.",
+        "tr": "Yerel Rust kodlama ajanı: cerrahi diff’ler, hız ve hızlı derleme."
       },
       "mark_on_dark": "marks/fcode-mark-on-dark.svg",
       "mark_on_light": "marks/fcode-mark-on-light.svg",
@@ -73,8 +73,8 @@
       "accent": "Proof Cobalt",
       "accent_hex": "#3B82F6",
       "meaning": {
-        "en": "Formal verification workbench: Lean 4 proof states, QED clarity, and analytical precision.",
-        "tr": "Biçimsel doğrulama atölyesi: Lean 4 kanıt durumları, QED netliği ve analitik kesinlik."
+        "en": "Formal verification tool: Lean 4 proof states, QED clarity, and analytical precision.",
+        "tr": "Biçimsel doğrulama aracı: Lean 4 kanıt durumları, QED netliği ve analitik kesinlik."
       },
       "mark_on_dark": "marks/fmath-mark-on-dark.svg",
       "mark_on_light": "marks/fmath-mark-on-light.svg",
@@ -91,8 +91,8 @@
       "accent": "Signal Amber",
       "accent_hex": "#F59E0B",
       "meaning": {
-        "en": "Security audit workbench: high-voltage audit, scope guard, and precision recon without Matrix-green cliches.",
-        "tr": "Güvenlik denetimi atölyesi: yüksek gerilim denetim, kapsam koruması ve Matrix yeşili klişeleri olmadan hassas keşif."
+        "en": "Security audit tool: focused audit passes, scope guard, and precision recon without Matrix-green cliches.",
+        "tr": "Güvenlik denetimi aracı: odaklı denetim turları, kapsam koruması ve Matrix yeşili klişeleri olmadan hassas keşif."
       },
       "mark_on_dark": "marks/fsecurity-mark-on-dark.svg",
       "mark_on_light": "marks/fsecurity-mark-on-light.svg",
