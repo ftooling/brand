@@ -48,7 +48,7 @@ Canonical palette:
 | Cards and surfaces | `8px` max | `1px` | none |
 
 - No heavy shadows, no glassmorphism, no `backdrop-filter`, no blur, no glow borders.
-- Status stamps are mono uppercase, `4px` radius, `1px` border; shipped/source/template use an accent dot, blueprint uses a `2px` accent border.
+- Status stamps are mono uppercase, `4px` radius, `1px` border; shipped/preview/template use an accent dot, blueprint uses a `2px` accent border.
 - Focus ring: `outline: 2px solid var(--ft-focus); outline-offset: 2px` for controls and `3px` for links/buttons.
 
 ## 5. Buttons and links
