@@ -76,11 +76,11 @@ check_social_png() {
 }
 
 social_pngs=(social/*.png social/announcements/*.png)
-if [[ ${#social_pngs[@]} -ne 15 ]]; then
-  fail "expected 15 social cards, found ${#social_pngs[@]}"
+if [[ ${#social_pngs[@]} -ne 21 ]]; then
+  fail "expected 21 social cards, found ${#social_pngs[@]}"
 fi
 
-for slug in ftooling fcode fmath fsecurity; do
+for slug in ftooling fcode fsecurity fmath vertical-template freverse; do
   for locale in en tr; do
     check_social_png "social/${slug}-og-${locale}.png" 1200x630 300000
   done

@@ -1,6 +1,6 @@
 # ftooling Brand & Design System
 
-Shared marks, tokens, typography, and voice for `ftooling` and every vertical (`fcode`, `fmath`, `fsecurity`). The portal at `https://ftooling.dev` and product repositories consume this system.
+Shared marks, tokens, typography, voice, and the web system contract for `ftooling` and every vertical (`fcode`, `fsecurity`, `fmath`, `vertical-template`, `freverse`). The portal at `https://ftooling.dev`, the docs at `https://ftooling.dev/fcode/`, and product repositories consume this system. See [docs/WEB_SYSTEM.md](docs/WEB_SYSTEM.md) for the shared web layout and showcase contract.
 
 ## Brand family
 
@@ -8,10 +8,12 @@ Shared marks, tokens, typography, and voice for `ftooling` and every vertical (`
 | :--- | :--- | :--- | :--- | :--- |
 | `ftooling` | `f*cktooling` | Obsidian & Bone White + Signal Red `#E5484D` | Parent organization: raw, high-contrast, local-first engineering foundation | active |
 | `fcode` | `f*ckcode` | Signal Red `#E5484D` | Native Rust coding agent: surgical diffs, speed, compiler heat | shipped |
-| `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | Formal verification tool: Lean 4 proof states, QED clarity, analytical precision | blueprint |
-| `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | Security audit tool: focused audit passes, scope guard, precision recon. Deliberately avoids Matrix-green cliches | blueprint |
+| `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | Scope-bound security audit vertical: fail-closed Scope Guard, evidence ledger, SARIF. Deliberately avoids Matrix-green cliches | source |
+| `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | Formal verification vertical: exact rationals, counterexamples, Lean 4 QED gate | source |
+| `vertical-template` | `vertical-template` | Steel Slate `#64748B` | Reusable Rust Vertical Pack v2 template for fcode | template |
+| `freverse` | `f*ckreverse` | Acid Lime `#84CC16` | Reverse engineering and clean-room reconstruction vertical | blueprint |
 
-Honesty rule: only `fcode` is shipped. `fmath` and `fsecurity` are blueprint milestones without public binaries or repositories. Copy and interfaces must mark them as blueprint or in design.
+Honesty rule: only `fcode` has a GitHub release with prebuilt installers. `fsecurity` (v0.1.0), `fmath` (v0.1.0), and `vertical-template` (v0.1.0) are public source repositories with no prebuilt release binaries; copy must say "build from source" and never invent release artifacts. `freverse` is an M0 architecture blueprint with no public repo or binary. Copy and interfaces must keep these boundaries explicit.
 
 ## Marks
 
@@ -20,12 +22,14 @@ Honesty rule: only `fcode` is shipped. `fmath` and `fsecurity` are blueprint mil
 - `marks/f-mark.svg` and `marks/f-mark-light.svg`: transparent parent glyph for dark and light surfaces.
 
 ### Product marks
-- `fcode-mark*.svg`, `fmath-mark*.svg`, `fsecurity-mark*.svg` plus RGBA raster exports and `favicon.ico` sets.
-- Geometry: the canonical `fcode` silhouette (`M 230 64 ... Z`) and full-bleed squircle plate (`512x512`, `rx=92.16`) are shared across all three product marks. The fcode glyph path and rounded bar (`x=316 y=212 w=96 h=68 rx=12`) are preserved exactly.
+- `fcode-mark*.svg`, `fsecurity-mark*.svg`, `fmath-mark*.svg`, `vertical-template-mark*.svg`, `freverse-mark*.svg`. Raster exports and `favicon.ico` sets are committed for the three product marks (`fcode`, `fmath`, `fsecurity`).
+- Geometry: the canonical `fcode` silhouette (`M 230 64 ... Z`) and full-bleed squircle plate (`512x512`, `rx=92.16`) are shared across all product marks. The fcode glyph path and rounded bar (`x=316 y=212 w=96 h=68 rx=12`) are preserved exactly.
 - Signature slot: `x 306..418`, `y 204..282` to the right of the crossbar.
   - `fcode`: rounded bar, Signal Red `#E5484D`.
   - `fmath`: slanted proof slash parallelogram, Proof Cobalt `#3B82F6`.
   - `fsecurity`: audit wedge triangle, Signal Amber `#F59E0B` on dark and `#B45309` on light for graphics contrast.
+  - `vertical-template`: stacked template bars, Steel Slate `#94A3B8` on dark and `#475569` on light.
+  - `freverse`: reverse chevron block, Acid Lime `#A3E635` on dark and `#4D7C0F` on light.
 - Variants per product: `-mark.svg` (Bone glyph on transparent for dark surfaces), `-mark-light.svg` (Obsidian glyph on transparent for light surfaces), `-mark-on-dark.svg` (plate `#0B0E14`), `-mark-on-light.svg` (plate `#F4F5F7` with a 4px inner hairline `#CBD3DC`).
 - Every mark is square: `viewBox="0 0 512 512"` and `width="512" height="512"`. Never stretch, rotate, recolor, or crop a mark.
 
@@ -71,6 +75,8 @@ Canonical tokens live in `tokens/tokens.css` and `tokens/colors.json`. Obsidian 
 | `ftooling`, `fcode` | Signal Red | `#E5484D` | `#FF6B70` | `#C42B33` | `rgba(229, 72, 77, 0.14)` |
 | `fmath` | Proof Cobalt | `#3B82F6` | `#6BA3FF` | `#1D5FD0` | `rgba(59, 130, 246, 0.16)` |
 | `fsecurity` | Signal Amber | `#F59E0B` | `#FBB43B` | `#B45309` | `rgba(245, 158, 11, 0.16)` |
+| `vertical-template` | Steel Slate | `#64748B` | `#94A3B8` | `#475569` | `rgba(100, 116, 139, 0.18)` |
+| `freverse` | Acid Lime | `#84CC16` | `#A3E635` | `#4D7C0F` | `rgba(132, 204, 22, 0.16)` |
 
 Rules:
 - Use one surgical accent per section. Neutral surfaces and type carry the layout; accent marks state, links, and one primary action.
@@ -96,12 +102,12 @@ Rules:
 
 ## Wordmark contract
 
-- Formal names: `ftooling`, `fcode`, `fmath`, `fsecurity`. Playful reveal: `f*cktooling`, `f*ckcode`, `f*ckmath`, `f*cksecurity`.
+- Formal names: `ftooling`, `fcode`, `fsecurity`, `fmath`, `vertical-template`, `freverse`. Playful reveal: `f*cktooling`, `f*ckcode`, `f*cksecurity`, `f*ckmath`, `f*ckreverse`. `vertical-template` has no playful variant.
 - Stack both faces in one fixed-width grid cell. Hover, focus-visible, and click swap opacity only; layout shift must stay `0px`.
 - Respect `prefers-reduced-motion` by removing the transition while keeping both faces readable and the toggle functional.
 - Only the pairs listed in `tokens/brand-copy.json` are valid. The playful prefix is always `f*ck` followed by the formal tail, never a doubled `c` after the asterisk.
 - Binaries, package IDs, URLs, installers, DNS records, and search metadata always use the formal spelling.
-- Header and footer `ftooling` wordmarks link to the active locale home (`/` or `/tr/`) and smooth-scroll to top when already there. The `fcode` wordmark links to `https://ftooling.dev/fcode/`. Blueprint wordmarks are honest in-place toggles without fabricated repository links.
+- Header and footer `ftooling` wordmarks link to the active locale home (`/` or `/tr/`) and smooth-scroll to top when already there. The `fcode` wordmark links to `https://ftooling.dev/fcode/`. Public product wordmarks (`fsecurity`, `fmath`, `vertical-template`) link to their GitHub repositories. Blueprint wordmarks (`freverse`) are honest in-place toggles without fabricated repository links.
 
 ## Social and URL preview cards
 
@@ -115,7 +121,7 @@ Rules:
 - PNG only, opaque RGB surface (no transparency, no WebP or AVIF for unfurl bots), flat Obsidian Dark `#090D12` or Bone Light `#F4F5F7`, 1px hairline grid only.
 
 ### Structure
-- Top row: canonical square mark, formal product wordmark, parent `ftooling` tag on product cards, and a status stamp: `PARENT ORG` / `SHIPPED` / `BLUEPRINT` (TR: `ÇATI KURULUŞ` / `YAYINDA` / `TASLAK`). Blueprint stamps use a 2px accent border so they read at thumbnail scale.
+- Top row: canonical square mark, formal product wordmark, parent `ftooling` tag on product cards, and a status stamp: `PARENT ORG` / `SHIPPED` / `SOURCE PREVIEW` / `TEMPLATE` / `BLUEPRINT` (TR: `ÇATI KURULUŞ` / `YAYINDA` / `KAYNAK ÖNİZLEME` / `ŞABLON` / `TASLAK`). Blueprint stamps use a 2px accent border so they read at thumbnail scale.
 - Body: accent kicker in IBM Plex Mono, two-line Archivo 800 headline with the second line in the product accent ink, and a single-sentence subline. Headline size auto-fits the content width without wrapping.
 - Footer: hairline divider with 2 or 3 mono facts and the formal domain (`ftooling.dev`, `ftooling.dev/fcode`).
 - Announcement variants replace the status chip with a tag box: `STATUS` + status label by default, or `RELEASE` + `--tag` value (for example `v1.0.5`).
@@ -123,7 +129,7 @@ Rules:
 ### Copy, theme, and honesty rules
 - All copy lives in `social.products.<slug>` in `tokens/brand-copy.json` (eyebrow, `headline` pair, `sub`, `facts`, `alt`, `domain`, `repo`) for both `en` and `tr`. Adding a product needs tokens and copy only; no layout edits.
 - Formal spelling only in cards and alt text. Never use the playful `f*ck` spelling in social metadata or exported images.
-- `fmath` and `fsecurity` cards must carry the `BLUEPRINT` / `TASLAK` stamp and state that no public binary exists. Never add install commands, fake versions, or download links for blueprint products.
+- `fsecurity` and `fmath` cards carry the `SOURCE PREVIEW` / `KAYNAK ÖNİZLEME` stamp, name v0.1.0 public source, and state that no prebuilt binaries exist. `vertical-template` carries the `TEMPLATE` / `ŞABLON` stamp. `freverse` carries the `BLUEPRINT` / `TASLAK` stamp and states that no public repo or binary exists. Never add install commands, fake versions, or download links for products without release artifacts.
 - Turkish glyphs (ı, İ, ş, ğ, ç, ö, ü) must come from the self-hosted Archivo and IBM Plex Mono latin-ext faces. Verify contrast on both themes with the values in `tokens/colors.json`.
 - No gradients beyond the 1px hairline grid, no blobs, glow, shadows, glass, emoji, stock art, fake metrics, or hype phrases from the ban list.
 - Do not commit version-specific release cards that go stale; `--tag` renders are release-day artifacts for the announcement folder or release posts. Update / bump the filename when card copy changes so scrapers re-fetch.
@@ -140,12 +146,13 @@ pnpm social:check                                   # validate contract, files, 
 node scripts/generate-social.mjs --product fcode --locale tr --variant og
 node scripts/generate-social.mjs --product fcode --locale en --theme light --variant announce-16x9 --tag v1.1.0
 node scripts/generate-social.mjs --product fmath --locale en --variant announce-square
+node scripts/generate-social.mjs --product freverse --locale en --variant github
 ```
 
 | Option | Values | Meaning |
 | :--- | :--- | :--- |
-| `--all` | flag | Default suite: 8 OG cards, 4 GitHub cards, 3 announcement samples, `social/manifest.json` |
-| `--product` | `ftooling`, `fcode`, `fmath`, `fsecurity`, or any future slug in tokens | Product contract |
+| `--all` | flag | Default suite: 12 OG cards, 6 GitHub cards, 3 announcement samples, `social/manifest.json` |
+| `--product` | `ftooling`, `fcode`, `fsecurity`, `fmath`, `vertical-template`, `freverse`, or any future slug in tokens | Product contract |
 | `--locale` | `en`, `tr` | Copy locale and Turkish diacritics |
 | `--theme` | `dark` (default), `light` | Obsidian Dark or Bone Light surface and on-light marks |
 | `--variant` | `og`, `github`, `announce-16x9`, `announce-square` | Canvas size and layout |
@@ -162,7 +169,12 @@ Forbidden on ftooling surfaces:
 - Emoji bullet lists or emoji icons. Use open vector icons (Lucide, ISC) or canonical brand marks.
 - Hype phrases from `tokens/brand-copy.json` (`revolutionary`, `supercharge`, `unleash`, `unlock`, `empower`, `leverage`, `next-gen`, `ai magic`, `game-changer`, `world-class`, `seamless`, `cutting-edge`).
 - Three identical feature cards in a row, colored side-border strips, nested cards, centered template heroes with all-caps eyebrows on every section.
-- Fabricated benchmarks, stars, customer logos, or shipped claims for blueprint products.
+- Fabricated benchmarks, stars, customer logos, or shipped claims for products without release artifacts.
+
+## Web system contract
+
+- `docs/WEB_SYSTEM.md` defines the shared 1200px container, 64px sticky header, 1px architectural grid (72px cells, radial mask only), 2/4/6/8px radii, button/link states, navbar/footer alignment, motion rules, and the interactive product showcase DOM contract.
+- `tokens/web-system.css` exports the `--ft-web-*` layout, radius, grid mask, showcase, and motion variables and imports `tokens.css`. Both `ftooling.dev` and `ftooling.dev/fcode/` must consume it so navigation between the portal and docs keeps identical chrome geometry.
 - Em-dash characters (U+2014) in code, copy, commits, or metadata.
 
 ## Verification

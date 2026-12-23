@@ -11,7 +11,7 @@
     "security": "security@ftooling.dev"
   },
   "wordmark": {
-    "contract": "formal-by-default with zero-layout-shift playful reveal; header and footer ftooling marks link to the locale home, fcode links to docs, blueprint marks toggle in place",
+    "contract": "formal-by-default with zero-layout-shift playful reveal; header and footer ftooling marks link to the locale home, fcode links to docs, public product marks link to their repositories, blueprint marks toggle in place",
     "playful_prefix": "f*ck",
     "reveal": [
       "hover",
@@ -74,38 +74,74 @@
       "repo": "https://github.com/ftooling/fcode"
     },
     {
-      "slug": "fmath",
-      "formal": "fmath",
-      "playful": "f*ckmath",
-      "kind": "product",
-      "status": "blueprint",
-      "accent": "Proof Cobalt",
-      "accent_hex": "#3B82F6",
-      "meaning": {
-        "en": "Formal verification tool: Lean 4 proof states, QED clarity, and analytical precision.",
-        "tr": "Biçimsel doğrulama aracı: Lean 4 kanıt durumları, QED netliği ve analitik kesinlik."
-      },
-      "mark_on_dark": "marks/fmath-mark-on-dark.svg",
-      "mark_on_light": "marks/fmath-mark-on-light.svg",
-      "favicon": "marks/fmath-favicon.ico",
-      "url": "https://ftooling.dev/#verticals",
-      "repo": "https://github.com/ftooling"
-    },
-    {
       "slug": "fsecurity",
       "formal": "fsecurity",
       "playful": "f*cksecurity",
       "kind": "product",
-      "status": "blueprint",
+      "status": "source",
       "accent": "Signal Amber",
       "accent_hex": "#F59E0B",
       "meaning": {
-        "en": "Security audit tool: focused audit passes, scope guard, and precision recon without Matrix-green cliches.",
-        "tr": "Güvenlik denetimi aracı: odaklı denetim turları, kapsam koruması ve Matrix yeşili klişeleri olmadan hassas keşif."
+        "en": "Scope-bound security audit vertical for fcode: fail-closed Scope Guard, redacted evidence ledger, SARIF exports.",
+        "tr": "fcode için kapsam sınırlı güvenlik denetimi dikeyi: kapalı kalan Scope Guard, gizlenmiş kanıt defteri, SARIF çıktısı."
       },
       "mark_on_dark": "marks/fsecurity-mark-on-dark.svg",
       "mark_on_light": "marks/fsecurity-mark-on-light.svg",
       "favicon": "marks/fsecurity-favicon.ico",
+      "url": "https://github.com/ftooling/fsecurity",
+      "repo": "https://github.com/ftooling/fsecurity"
+    },
+    {
+      "slug": "fmath",
+      "formal": "fmath",
+      "playful": "f*ckmath",
+      "kind": "product",
+      "status": "source",
+      "accent": "Proof Cobalt",
+      "accent_hex": "#3B82F6",
+      "meaning": {
+        "en": "Proof-carrying exact math and formal verification vertical for fcode: exact rationals, counterexamples, Lean 4 QED gate.",
+        "tr": "fcode için kanıt taşıyan kesin matematik ve biçimsel doğrulama dikeyi: kesin rasyoneller, karşı örnekler, Lean 4 QED kapısı."
+      },
+      "mark_on_dark": "marks/fmath-mark-on-dark.svg",
+      "mark_on_light": "marks/fmath-mark-on-light.svg",
+      "favicon": "marks/fmath-favicon.ico",
+      "url": "https://github.com/ftooling/fmath",
+      "repo": "https://github.com/ftooling/fmath"
+    },
+    {
+      "slug": "vertical-template",
+      "formal": "vertical-template",
+      "playful": "vertical-template",
+      "kind": "template",
+      "status": "template",
+      "accent": "Steel Slate",
+      "accent_hex": "#64748B",
+      "meaning": {
+        "en": "Reusable Rust Vertical Pack v2 template for fcode: locked MCP panel contract, hydration script, Steel Slate defaults.",
+        "tr": "fcode için yeniden kullanılabilir Rust Vertical Pack v2 şablonu: kilitli MCP panel sözleşmesi, kurulum betiği, Steel Slate varsayılanları."
+      },
+      "mark_on_dark": "marks/vertical-template-mark-on-dark.svg",
+      "mark_on_light": "marks/vertical-template-mark-on-light.svg",
+      "favicon": "marks/vertical-template-favicon.ico",
+      "url": "https://github.com/ftooling/vertical-template",
+      "repo": "https://github.com/ftooling/vertical-template"
+    },
+    {
+      "slug": "freverse",
+      "formal": "freverse",
+      "playful": "f*ckreverse",
+      "kind": "product",
+      "status": "blueprint",
+      "accent": "Acid Lime",
+      "accent_hex": "#84CC16",
+      "meaning": {
+        "en": "Reverse engineering and clean-room reconstruction vertical for fcode: tear down to evidence, rebuild with validation. M0 blueprint.",
+        "tr": "fcode için tersine mühendislik ve temiz oda yeniden kurma dikeyi: kanıta indir, doğrulayarak yeniden kur. M0 taslağı."
+      },
+      "mark_on_dark": "marks/freverse-mark-on-dark.svg",
+      "mark_on_light": "marks/freverse-mark-on-light.svg",
+      "favicon": "marks/freverse-favicon.ico",
       "url": "https://ftooling.dev/#verticals",
       "repo": "https://github.com/ftooling"
     }
@@ -175,6 +211,14 @@
           "en": "SHIPPED",
           "tr": "YAYINDA"
         },
+        "source": {
+          "en": "SOURCE PREVIEW",
+          "tr": "KAYNAK ÖNİZLEME"
+        },
+        "template": {
+          "en": "TEMPLATE",
+          "tr": "ŞABLON"
+        },
         "blueprint": {
           "en": "BLUEPRINT",
           "tr": "TASLAK"
@@ -210,8 +254,8 @@
           ]
         },
         "sub": {
-          "en": "One native Rust core. fcode is shipped; fmath and fsecurity are in design.",
-          "tr": "Tek yerel Rust çekirdeği. fcode yayında; fmath ve fsecurity tasarım aşamasında."
+          "en": "One native Rust core. fcode is shipped; fsecurity, fmath, and vertical-template are public source previews; freverse is M0.",
+          "tr": "Tek yerel Rust çekirdeği. fcode yayında; fsecurity, fmath ve vertical-template açık kaynak önizlemesi; freverse M0."
         },
         "facts": {
           "en": [
@@ -226,8 +270,8 @@
           ]
         },
         "alt": {
-          "en": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fmath and fsecurity are in design.",
-          "tr": "ftooling kartı: Zorlu alanlar için otonom ajan araçları. Tek yerel Rust çekirdeği; fcode yayında, fmath ve fsecurity tasarım aşamasında."
+          "en": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fsecurity, fmath, and vertical-template are public source previews, freverse is M0.",
+          "tr": "ftooling kartı: Zorlu alanlar için otonom ajan araçları. Tek yerel Rust çekirdeği; fcode yayında, fsecurity, fmath ve vertical-template açık kaynak önizlemesi, freverse M0."
         }
       },
       "fcode": {
@@ -248,8 +292,8 @@
           ]
         },
         "sub": {
-          "en": "CLI, Ratatui TUI, Tauri v2 desktop, MCP, ACP, and built-in /swarm in native Rust.",
-          "tr": "CLI, Ratatui TUI, Tauri v2 masaüstü, MCP, ACP ve yerleşik /swarm tek yerel Rust motorunda."
+          "en": "CLI, Ratatui TUI, Tauri v2 desktop, MCP, ACP, built-in /swarm, and v1.0.6 Vertical Pack v2 in native Rust.",
+          "tr": "CLI, Ratatui TUI, Tauri v2 masaüstü, MCP, ACP, yerleşik /swarm ve v1.0.6 Vertical Pack v2 tek yerel Rust motorunda."
         },
         "facts": {
           "en": [
@@ -264,84 +308,160 @@
           ]
         },
         "alt": {
-          "en": "fcode card: One daemon. Every front end. Native Rust coding agent with CLI, Ratatui TUI, Tauri v2 desktop, MCP, ACP, and built-in /swarm.",
-          "tr": "fcode kartı: Tek daemon. Tüm istemciler. CLI, Ratatui TUI, Tauri v2 masaüstü, MCP, ACP ve yerleşik /swarm içeren yerel Rust kodlama ajanı."
-        }
-      },
-      "fmath": {
-        "domain": "ftooling.dev",
-        "repo": "github.com/ftooling",
-        "eyebrow": {
-          "en": "FORMAL VERIFICATION TOOL",
-          "tr": "BİÇİMSEL DOĞRULAMA ARACI"
-        },
-        "headline": {
-          "en": [
-            "Proof states.",
-            "QED clarity."
-          ],
-          "tr": [
-            "Kanıt durumları.",
-            "QED netliği."
-          ]
-        },
-        "sub": {
-          "en": "Lean 4 proof states, QED checks, and spec-to-proof loops on the planned native core. Blueprint only; no public binary yet.",
-          "tr": "Lean 4 kanıt durumları, QED kontrolleri ve spesifikasyondan kanıta döngüler. Yalnızca taslak; herkese açık ikili yok."
-        },
-        "facts": {
-          "en": [
-            "Lean 4",
-            "In design",
-            "No public binary"
-          ],
-          "tr": [
-            "Lean 4",
-            "Tasarım aşamasında",
-            "Herkese açık ikili yok"
-          ]
-        },
-        "alt": {
-          "en": "fmath card stamped BLUEPRINT: Proof states. QED clarity. Lean 4 proof states and spec-to-proof loops on the planned native core. No public binary yet.",
-          "tr": "TASLAK damgalı fmath kartı: Kanıt durumları. QED netliği. Planlanan yerel çekirdekte Lean 4 kanıt durumları ve kanıta döngüler. Henüz herkese açık ikili yok."
+          "en": "fcode card: One daemon. Every front end. Native Rust coding agent with CLI, Ratatui TUI, Tauri v2 desktop, MCP, ACP, built-in /swarm, and v1.0.6 Vertical Pack v2.",
+          "tr": "fcode kartı: Tek daemon. Tüm istemciler. CLI, Ratatui TUI, Tauri v2 masaüstü, MCP, ACP, yerleşik /swarm ve v1.0.6 Vertical Pack v2 içeren yerel Rust kodlama ajanı."
         }
       },
       "fsecurity": {
-        "domain": "ftooling.dev",
-        "repo": "github.com/ftooling",
+        "domain": "github.com/ftooling/fsecurity",
+        "repo": "github.com/ftooling/fsecurity",
         "eyebrow": {
-          "en": "SECURITY AUDIT TOOL",
-          "tr": "GÜVENLİK DENETİMİ ARACI"
+          "en": "SECURITY AUDIT VERTICAL",
+          "tr": "GÜVENLİK DENETİMİ DİKEYİ"
         },
         "headline": {
           "en": [
-            "Focused audits.",
-            "Scope guard."
+            "Scoped audits.",
+            "Fail-closed guard."
           ],
           "tr": [
-            "Odaklı denetimler.",
-            "Kapsam koruması."
+            "Kapsamlı denetim.",
+            "Kapalı kalan koruma."
           ]
         },
         "sub": {
-          "en": "Scoped recon, focused audit passes, and guardrails that stay inside scope. Blueprint only; no public binary yet.",
-          "tr": "Belirlenen kapsamda keşif, odaklı denetim turları ve sınır dışına çıkmayan koruma hatları. Yalnızca taslak; herkese açık ikili yok."
+          "en": "v0.1.0 public Rust source: Scope Guard, redacted evidence ledger, SARIF, and /sec-audit plus /hack modes for fcode. No prebuilt binaries yet.",
+          "tr": "v0.1.0 açık Rust kaynağı: Scope Guard, gizlenmiş kanıt defteri, SARIF ve fcode için /sec-audit ile /hack kipleri. Henüz hazır ikili yok."
         },
         "facts": {
           "en": [
-            "Scoped recon",
-            "In design",
+            "v0.1.0 source",
+            "Fail-closed scope",
+            "No prebuilt binaries"
+          ],
+          "tr": [
+            "v0.1.0 kaynak",
+            "Kapalı kalan kapsam",
+            "Hazır ikili yok"
+          ]
+        },
+        "alt": {
+          "en": "fsecurity card stamped SOURCE PREVIEW: Scoped audits. Fail-closed guard. v0.1.0 public Rust source with Scope Guard, redacted evidence ledger, SARIF, and /sec-audit plus /hack modes for fcode. No prebuilt binaries yet.",
+          "tr": "KAYNAK ÖNİZLEME damgalı fsecurity kartı: Kapsamlı denetim. Kapalı kalan koruma. v0.1.0 açık Rust kaynağı; Scope Guard, gizlenmiş kanıt defteri, SARIF ve fcode için /sec-audit ile /hack kipleri. Henüz hazır ikili yok."
+        }
+      },
+      "fmath": {
+        "domain": "github.com/ftooling/fmath",
+        "repo": "github.com/ftooling/fmath",
+        "eyebrow": {
+          "en": "FORMAL VERIFICATION VERTICAL",
+          "tr": "BİÇİMSEL DOĞRULAMA DİKEYİ"
+        },
+        "headline": {
+          "en": [
+            "Exact arithmetic.",
+            "Fail-closed proofs."
+          ],
+          "tr": [
+            "Kesin aritmetik.",
+            "Kapalı kalan kanıtlar."
+          ]
+        },
+        "sub": {
+          "en": "v0.1.0 public Rust source: exact rationals, counterexamples, and a Lean 4 sorry-rejecting QED gate. No prebuilt binaries yet.",
+          "tr": "v0.1.0 açık Rust kaynağı: kesin rasyoneller, karşı örnekler ve sorry reddeden Lean 4 QED kapısı. Henüz hazır ikili yok."
+        },
+        "facts": {
+          "en": [
+            "v0.1.0 source",
+            "Lean 4 + Z3",
+            "No prebuilt binaries"
+          ],
+          "tr": [
+            "v0.1.0 kaynak",
+            "Lean 4 + Z3",
+            "Hazır ikili yok"
+          ]
+        },
+        "alt": {
+          "en": "fmath card stamped SOURCE PREVIEW: Exact arithmetic. Fail-closed proofs. v0.1.0 public Rust source with exact rationals, counterexamples, and a Lean 4 sorry-rejecting QED gate. No prebuilt binaries yet.",
+          "tr": "KAYNAK ÖNİZLEME damgalı fmath kartı: Kesin aritmetik. Kapalı kalan kanıtlar. v0.1.0 açık Rust kaynağı; kesin rasyoneller, karşı örnekler ve sorry reddeden Lean 4 QED kapısı. Henüz hazır ikili yok."
+        }
+      },
+      "vertical-template": {
+        "domain": "github.com/ftooling/vertical-template",
+        "repo": "github.com/ftooling/vertical-template",
+        "eyebrow": {
+          "en": "VERTICAL PACK TEMPLATE",
+          "tr": "DİKEY PAKET ŞABLONU"
+        },
+        "headline": {
+          "en": [
+            "One template.",
+            "Every vertical."
+          ],
+          "tr": [
+            "Tek şablon.",
+            "Her dikey."
+          ]
+        },
+        "sub": {
+          "en": "v0.1.0 public Rust template for fcode Vertical Pack v2: locked MCP panels, manifest validation, hydration script, Steel Slate defaults.",
+          "tr": "fcode Vertical Pack v2 için v0.1.0 açık Rust şablonu: kilitli MCP panelleri, manifest doğrulaması, kurulum betiği, Steel Slate varsayılanları."
+        },
+        "facts": {
+          "en": [
+            "v0.1.0 source",
+            "Vertical Pack v2",
+            "Steel Slate #64748B"
+          ],
+          "tr": [
+            "v0.1.0 kaynak",
+            "Vertical Pack v2",
+            "Steel Slate #64748B"
+          ]
+        },
+        "alt": {
+          "en": "vertical-template card stamped TEMPLATE: One template. Every vertical. v0.1.0 public Rust template for fcode Vertical Pack v2 with locked MCP panels, manifest validation, hydration script, and Steel Slate defaults.",
+          "tr": "ŞABLON damgalı vertical-template kartı: Tek şablon. Her dikey. fcode Vertical Pack v2 için v0.1.0 açık Rust şablonu; kilitli MCP panelleri, manifest doğrulaması, kurulum betiği ve Steel Slate varsayılanları."
+        }
+      },
+      "freverse": {
+        "domain": "ftooling.dev",
+        "repo": "github.com/ftooling",
+        "eyebrow": {
+          "en": "REVERSE ENGINEERING VERTICAL",
+          "tr": "TERSİNE MÜHENDİSLİK DİKEYİ"
+        },
+        "headline": {
+          "en": [
+            "Tear down.",
+            "Rebuild with proof."
+          ],
+          "tr": [
+            "Parçala.",
+            "Kanıtla yeniden kur."
+          ]
+        },
+        "sub": {
+          "en": "M0 architecture blueprint for evidence-backed reverse engineering and clean-room reconstruction in fcode. Acid Lime accent; no public repo or binary yet.",
+          "tr": "fcode içinde kanıta dayalı tersine mühendislik ve temiz oda yeniden kurma için M0 mimari taslağı. Acid Lime vurgu; henüz açık depo ya da ikili yok."
+        },
+        "facts": {
+          "en": [
+            "M0 blueprint",
+            "Acid Lime #84CC16",
             "No public binary"
           ],
           "tr": [
-            "Kapsam içi keşif",
-            "Tasarım aşamasında",
+            "M0 taslağı",
+            "Acid Lime #84CC16",
             "Herkese açık ikili yok"
           ]
         },
         "alt": {
-          "en": "fsecurity card stamped BLUEPRINT: Focused audits. Scope guard. Scoped recon and audit passes that stay inside scope. No public binary yet.",
-          "tr": "TASLAK damgalı fsecurity kartı: Odaklı denetimler. Kapsam koruması. Belirlenen kapsamda keşif ve sınır dışına çıkmayan koruma hatları. Henüz herkese açık ikili yok."
+          "en": "freverse card stamped BLUEPRINT: Tear down. Rebuild with proof. M0 architecture blueprint for evidence-backed reverse engineering and clean-room reconstruction in fcode. Acid Lime accent; no public repo or binary yet.",
+          "tr": "TASLAK damgalı freverse kartı: Parçala. Kanıtla yeniden kur. fcode içinde kanıta dayalı tersine mühendislik ve temiz oda yeniden kurma için M0 mimari taslağı. Acid Lime vurgu; henüz açık depo ya da ikili yok."
         }
       }
     }

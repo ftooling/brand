@@ -15,16 +15,20 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `ftooling` | `f*cktooling` | Obsidian & Bone White + Signal Red `#E5484D` | active | Parent organization: raw, high-contrast, local-first engineering foundation |
 | `fcode` | `f*ckcode` | Signal Red `#E5484D` | shipped | Native Rust coding agent: surgical diffs, speed, compiler heat |
-| `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | blueprint | Formal verification tool: Lean 4 proof states, QED clarity, analytical precision |
-| `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | blueprint | Security audit tool: focused audit passes, scope guard, precision recon |
+| `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | source | Scope-bound security audit vertical: fail-closed Scope Guard, evidence ledger, SARIF |
+| `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | source | Formal verification vertical: exact rationals, counterexamples, Lean 4 QED gate |
+| `vertical-template` | `vertical-template` | Steel Slate `#64748B` | template | Reusable Rust Vertical Pack v2 template for fcode |
+| `freverse` | `f*ckreverse` | Acid Lime `#84CC16` | blueprint | Reverse engineering and clean-room reconstruction vertical (M0) |
 
-`fcode` is the only shipped product. `fmath` and `fsecurity` are public blueprint milestones on the same planned native substrate. Never present them as available binaries.
+`fcode` is the only product with GitHub release binaries. `fsecurity`, `fmath`, and `vertical-template` publish v0.1.0 source repositories with no prebuilt release binaries; `freverse` is an M0 blueprint with no public repo or binary. Never present them as available installers.
 
 ## Contents
 
 - `marks/`: canonical parent `f` marks (`f-mark*.svg`), the three product mark families (`<slug>-mark*.svg`), 32-bit RGBA PNG exports, and multi-resolution `favicon.ico` sets.
 - `fonts/`: self-hosted Archivo variable and IBM Plex Mono woff2 files (latin and latin-ext) with SIL OFL licenses.
-- `tokens/tokens.css`: Obsidian Dark (default) and Bone Light tokens, typography scale, spacing, radii, hairline, and product accent scopes.
+- `tokens/tokens.css`: Obsidian Dark (default) and Bone Light tokens, typography scale, spacing, radii, hairline, and product accent scopes for all six marks.
+- `tokens/web-system.css`: shared web layout, grid mask, component, showcase, and motion variables for `ftooling.dev` and `ftooling.dev/fcode/` (`--ft-web-*`).
+- `docs/WEB_SYSTEM.md`: unified web design contract (1px architectural grid, radii, button/link states, product showcase DOM contract, navbar/footer alignment).
 - `tokens/colors.json`: machine-readable palette, product accents, typography, radii, and contrast notes.
 - `tokens/brand-copy.json`: wordmark contract, product copy, statuses, mark paths, banned hype phrases, and the `social` card contract.
 - `tokens/theme.css`: compatibility entry point that imports `tokens/tokens.css`.
@@ -41,7 +45,7 @@
 @import url("https://raw.githubusercontent.com/ftooling/brand/main/tokens/tokens.css");
 ```
 
-Or copy `tokens/tokens.css` into a site build. Dark is the default on `:root`; add `data-theme="light"` (or class `light`) for Bone Light. Product accent scopes use `data-product="ftooling" | "fcode" | "fmath" | "fsecurity"`.
+Or copy `tokens/tokens.css` into a site build. Dark is the default on `:root`; add `data-theme="light"` (or class `light`) for Bone Light. Product accent scopes use `data-product="ftooling" | "fcode" | "fsecurity" | "fmath" | "vertical-template" | "freverse"`. For web layouts import `tokens/web-system.css` and follow `docs/WEB_SYSTEM.md`.
 
 ## Social and URL preview factory
 
@@ -68,7 +72,7 @@ node scripts/generate-social.mjs --help
 | Option | Values | Meaning |
 | :--- | :--- | :--- |
 | `--all` | flag | Default suite: 8 OG cards, 4 GitHub cards, 3 announcement samples, and `social/manifest.json` |
-| `--product` | `ftooling`, `fcode`, `fmath`, `fsecurity`, or any future slug in tokens | Product contract |
+| `--product` | `ftooling`, `fcode`, `fsecurity`, `fmath`, `vertical-template`, `freverse`, or any future slug in tokens | Product contract |
 | `--locale` | `en`, `tr` | Copy locale and Turkish diacritics |
 | `--theme` | `dark` (default), `light` | Obsidian Dark or Bone Light surface and on-light marks |
 | `--variant` | `og`, `github`, `announce-16x9`, `announce-square` | Canvas size and layout |
@@ -81,14 +85,14 @@ Committed suite (all under 300 KB, PNG, opaque surface):
 
 | File | Size | Purpose |
 | :--- | :--- | :--- |
-| `social/<slug>-og-en.png`, `social/<slug>-og-tr.png` | `1200x630` | Open Graph and URL previews for `ftooling`, `fcode`, `fmath`, `fsecurity` in EN and TR |
-| `social/<slug>-github-social.png` | `1280x640` | GitHub repository Settings -> Social preview for each product |
+| `social/<slug>-og-en.png`, `social/<slug>-og-tr.png` | `1200x630` | Open Graph and URL previews for all six slugs in EN and TR |
+| `social/<slug>-github-social.png` | `1280x640` | GitHub repository Settings -> Social preview for each slug |
 | `social/announcements/fcode-announce-16x9-en.png` | `1200x675` | 16:9 announcement template sample |
-| `social/announcements/fsecurity-announce-square-tr.png` | `1080x1080` | Square announcement template sample with `TASLAK` stamp |
-| `social/announcements/fmath-announce-square-en-light.png` | `1080x1080` | Square announcement template sample in Bone Light with `BLUEPRINT` stamp |
+| `social/announcements/fsecurity-announce-square-tr.png` | `1080x1080` | Square announcement template sample with `KAYNAK ÖNİZLEME` stamp |
+| `social/announcements/fmath-announce-square-en-light.png` | `1080x1080` | Square announcement template sample in Bone Light with `SOURCE PREVIEW` stamp |
 | `social/manifest.json` | JSON | Deterministic index of product, locale, theme, variant, dimensions, bytes, sha256, and alt text |
 
-Blueprint products (`fmath`, `fsecurity`) are always stamped `BLUEPRINT` in English and `TASLAK` in Turkish. Alt text for every card is available at `social.products.<slug>.alt[locale]`. Do not commit version-specific release cards that go stale; render them with `--tag` on release day. See [GUIDELINES.md](GUIDELINES.md) for safe zones, typography, theme, and cache-busting rules.
+Source-preview products (`fsecurity`, `fmath`), the template (`vertical-template`), and blueprint (`freverse`) are stamped `SOURCE PREVIEW` / `TEMPLATE` / `BLUEPRINT` in English and `KAYNAK ÖNİZLEME` / `ŞABLON` / `TASLAK` in Turkish. Alt text for every card is available at `social.products.<slug>.alt[locale]`. Do not commit version-specific release cards that go stale; render them with `--tag` on release day. See [GUIDELINES.md](GUIDELINES.md) and [docs/WEB_SYSTEM.md](docs/WEB_SYSTEM.md).
 
 ## Regenerate assets
 
@@ -101,7 +105,7 @@ bash scripts/check-assets.sh
 
 ## Wordmark
 
-Formal wordmarks are `ftooling`, `fcode`, `fmath`, and `fsecurity`. Hovering, focusing, or clicking the wordmark reveals the playful `f*ck` spelling with zero layout shift. Header and footer `ftooling` wordmarks link to the active locale home (`/` or `/tr/`) and smooth-scroll to top when already there. The `fcode` wordmark links to `https://ftooling.dev/fcode/`; blueprint wordmarks stay in-place toggles with no fabricated links. Only the pairs listed in `tokens/brand-copy.json` are valid. Binaries, package IDs, URLs, installers, DNS, social cards, and search metadata stay on the formal spelling.
+Formal wordmarks are `ftooling`, `fcode`, `fsecurity`, `fmath`, `vertical-template`, and `freverse`. Hovering, focusing, or clicking the wordmark reveals the playful `f*ck` spelling with zero layout shift (no playful variant for `vertical-template`). Header and footer `ftooling` wordmarks link to the active locale home (`/` or `/tr/`) and smooth-scroll to top when already there. The `fcode` wordmark links to `https://ftooling.dev/fcode/`; public product wordmarks link to their repositories; blueprint `freverse` stays an in-place toggle with no fabricated link. Only the pairs listed in `tokens/brand-copy.json` are valid. Binaries, package IDs, URLs, installers, DNS, social cards, and search metadata stay on the formal spelling.
 
 See [GUIDELINES.md](GUIDELINES.md) for geometry, contrast, typography, social preview rules, and anti-slop rules.
 

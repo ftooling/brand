@@ -28,8 +28,10 @@ SKIP_DIRS = {".git", "node_modules", "test-results", "playwright-report"}
 EXPECTED_PRODUCTS = {
     "ftooling": ("ftooling", "f*cktooling", "Signal Red", "#e5484d", "active"),
     "fcode": ("fcode", "f*ckcode", "Signal Red", "#e5484d", "shipped"),
-    "fmath": ("fmath", "f*ckmath", "Proof Cobalt", "#3b82f6", "blueprint"),
-    "fsecurity": ("fsecurity", "f*cksecurity", "Signal Amber", "#f59e0b", "blueprint"),
+    "fmath": ("fmath", "f*ckmath", "Proof Cobalt", "#3b82f6", "source"),
+    "fsecurity": ("fsecurity", "f*cksecurity", "Signal Amber", "#f59e0b", "source"),
+    "vertical-template": ("vertical-template", "vertical-template", "Steel Slate", "#64748b", "template"),
+    "freverse": ("freverse", "f*ckreverse", "Acid Lime", "#84cc16", "blueprint"),
 }
 
 BANNED_TR_PHRASES = (
@@ -146,7 +148,10 @@ def check_tokens(colors: dict, copy: dict) -> None:
         for lang in ("en", "tr"):
             if not item["meaning"].get(lang):
                 fail(f"MEANING_MISSING: {slug} {lang}")
-        for key in ("mark_on_dark", "mark_on_light", "favicon"):
+        mark_keys = ["mark_on_dark", "mark_on_light"]
+        if slug in {"fcode", "fmath", "fsecurity"}:
+            mark_keys.append("favicon")
+        for key in mark_keys:
             if not (ROOT / item[key]).is_file():
                 fail(f"ASSET_MISSING: {item[key]}")
 
@@ -213,6 +218,8 @@ def check_social(copy: dict) -> None:
     expected_status_labels = {
         "active": {"en": "PARENT ORG", "tr": "ÇATI KURULUŞ"},
         "shipped": {"en": "SHIPPED", "tr": "YAYINDA"},
+        "source": {"en": "SOURCE PREVIEW", "tr": "KAYNAK ÖNİZLEME"},
+        "template": {"en": "TEMPLATE", "tr": "ŞABLON"},
         "blueprint": {"en": "BLUEPRINT", "tr": "TASLAK"},
     }
     for status, expected in expected_status_labels.items():
@@ -256,10 +263,11 @@ def check_social(copy: dict) -> None:
                     fail(f"SOCIAL_COPY_MISSING: {slug} {field} {lang}")
         for lang in ("en", "tr"):
             alt = (item.get("alt", {}) or {}).get(lang, "")
-            if slug in {"fmath", "fsecurity"}:
-                stamp = status_labels["blueprint"][lang]
+            status = {p["slug"]: p["status"] for p in copy["products"]}.get(slug, "")
+            if status in {"source", "template", "blueprint"}:
+                stamp = status_labels[status][lang]
                 if stamp.lower() not in alt.lower():
-                    fail(f"SOCIAL_ALT_BLUEPRINT_MISSING: {slug} {lang}")
+                    fail(f"SOCIAL_ALT_STATUS_MISSING: {slug} {lang} ({stamp})")
             headline = item.get("headline", {}).get(lang)
             if not isinstance(headline, list) or len(headline) != 2 or not all(
                 isinstance(line, str) and line.strip() for line in headline

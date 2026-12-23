@@ -55,6 +55,21 @@ PRODUCTS = {
         "accent_dark": "#F59E0B",
         "accent_light": "#B45309",
     },
+    "vertical-template": {
+        "title": "vertical-template pack mark",
+        "signature": (
+            '<rect x="312" y="208" width="100" height="24" rx="4" fill="{accent}"/>'
+            '<rect x="312" y="242" width="68" height="24" rx="4" fill="{accent}"/>'
+        ),
+        "accent_dark": "#94A3B8",
+        "accent_light": "#475569",
+    },
+    "freverse": {
+        "title": "freverse product mark",
+        "signature": '<path d="M 318 212 L 370 212 L 418 244 L 370 276 L 318 276 L 366 244 Z" fill="{accent}"/>',
+        "accent_dark": "#A3E635",
+        "accent_light": "#4D7C0F",
+    },
 }
 
 

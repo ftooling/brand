@@ -15,9 +15,9 @@
       "tag": null,
       "width": 1200,
       "height": 675,
-      "bytes": 77718,
-      "sha256": "5d602d1b3bca092cc27375724daadfd1714f8fc2914c5044e76f22e302ee1759",
-      "alt": "fcode card: One daemon. Every front end. Native Rust coding agent with CLI, Ratatui TUI, Tauri v2 desktop, MCP, ACP, and built-in /swarm."
+      "bytes": 81563,
+      "sha256": "80f503533ba21a8e3965c746139aa43115d7a0451ee00dc317a920d7a313f472",
+      "alt": "fcode card: One daemon. Every front end. Native Rust coding agent with CLI, Ratatui TUI, Tauri v2 desktop, MCP, ACP, built-in /swarm, and v1.0.6 Vertical Pack v2."
     },
     {
       "file": "social/announcements/fmath-announce-square-en-light.png",
@@ -28,9 +28,9 @@
       "tag": null,
       "width": 1080,
       "height": 1080,
-      "bytes": 93496,
-      "sha256": "719c1200439a7f9daf28a76f6f5779c0df18ad7ec7a5710e5af755ee1bba6a84",
-      "alt": "fmath card stamped BLUEPRINT: Proof states. QED clarity. Lean 4 proof states and spec-to-proof loops on the planned native core. No public binary yet."
+      "bytes": 106236,
+      "sha256": "7c0436b231323420acb31610314a976d8e06942012f01651b437d2cfe24c82ce",
+      "alt": "fmath card stamped SOURCE PREVIEW: Exact arithmetic. Fail-closed proofs. v0.1.0 public Rust source with exact rationals, counterexamples, and a Lean 4 sorry-rejecting QED gate. No prebuilt binaries yet."
     },
     {
       "file": "social/announcements/fsecurity-announce-square-tr.png",
@@ -41,9 +41,9 @@
       "tag": null,
       "width": 1080,
       "height": 1080,
-      "bytes": 101478,
-      "sha256": "2b59d674ed9b8b29bf26021d2f62d719c64f4fd0672e16b2c95117ab1e494cd7",
-      "alt": "TASLAK damgalı fsecurity kartı: Odaklı denetimler. Kapsam koruması. Belirlenen kapsamda keşif ve sınır dışına çıkmayan koruma hatları. Henüz herkese açık ikili yok."
+      "bytes": 112113,
+      "sha256": "ad818a8cb3b5da9e563f244e6d303c3d7b6f64436dd7226fc04cbba48638aff9",
+      "alt": "KAYNAK ÖNİZLEME damgalı fsecurity kartı: Kapsamlı denetim. Kapalı kalan koruma. v0.1.0 açık Rust kaynağı; Scope Guard, gizlenmiş kanıt defteri, SARIF ve fcode için /sec-audit ile /hack kipleri. Henüz hazır ikili yok."
     },
     {
       "file": "social/fcode-github-social.png",
@@ -54,9 +54,9 @@
       "tag": null,
       "width": 1280,
       "height": 640,
-      "bytes": 73859,
-      "sha256": "1c6e8025ee3d46bad996203c35a41fa1b61eddc129ca8f127e57e5b144fb7a33",
-      "alt": "fcode card: One daemon. Every front end. Native Rust coding agent with CLI, Ratatui TUI, Tauri v2 desktop, MCP, ACP, and built-in /swarm."
+      "bytes": 78483,
+      "sha256": "59cf523d36328de23b3a51943a050eedba16b81dd23702e9b347eec469879ccc",
+      "alt": "fcode card: One daemon. Every front end. Native Rust coding agent with CLI, Ratatui TUI, Tauri v2 desktop, MCP, ACP, built-in /swarm, and v1.0.6 Vertical Pack v2."
     },
     {
       "file": "social/fcode-og-en.png",
@@ -67,9 +67,9 @@
       "tag": null,
       "width": 1200,
       "height": 630,
-      "bytes": 70331,
-      "sha256": "3a53d749dc0db717f2cc886a80fda2368b50aa7f5bb4fd0b87338246e78ef658",
-      "alt": "fcode card: One daemon. Every front end. Native Rust coding agent with CLI, Ratatui TUI, Tauri v2 desktop, MCP, ACP, and built-in /swarm."
+      "bytes": 75648,
+      "sha256": "f7f8660b09ed70c12ea503aeeba770521f79eda6fb2f1c3fecb1b64669d1158d",
+      "alt": "fcode card: One daemon. Every front end. Native Rust coding agent with CLI, Ratatui TUI, Tauri v2 desktop, MCP, ACP, built-in /swarm, and v1.0.6 Vertical Pack v2."
     },
     {
       "file": "social/fcode-og-tr.png",
@@ -80,9 +80,9 @@
       "tag": null,
       "width": 1200,
       "height": 630,
-      "bytes": 72285,
-      "sha256": "1ff84542544490513b1943a91b9d2edd560e0f3ff9482468444eefbc0eea7202",
-      "alt": "fcode kartı: Tek daemon. Tüm istemciler. CLI, Ratatui TUI, Tauri v2 masaüstü, MCP, ACP ve yerleşik /swarm içeren yerel Rust kodlama ajanı."
+      "bytes": 76820,
+      "sha256": "c0993bf88de05c7f743665c294891edd9f2ce641ed9a16a364d228fefe5ad783",
+      "alt": "fcode kartı: Tek daemon. Tüm istemciler. CLI, Ratatui TUI, Tauri v2 masaüstü, MCP, ACP, yerleşik /swarm ve v1.0.6 Vertical Pack v2 içeren yerel Rust kodlama ajanı."
     },
     {
       "file": "social/fmath-github-social.png",
@@ -93,9 +93,9 @@
       "tag": null,
       "width": 1280,
       "height": 640,
-      "bytes": 71679,
-      "sha256": "f6f382d467b274d0497a33c88959b0191959b8d24ba70357e50ebfa8220f6f32",
-      "alt": "fmath card stamped BLUEPRINT: Proof states. QED clarity. Lean 4 proof states and spec-to-proof loops on the planned native core. No public binary yet."
+      "bytes": 85422,
+      "sha256": "b786074866dbc2606482c1cb3dfde2b8741eff7bb12a523d881ce16dc0b33157",
+      "alt": "fmath card stamped SOURCE PREVIEW: Exact arithmetic. Fail-closed proofs. v0.1.0 public Rust source with exact rationals, counterexamples, and a Lean 4 sorry-rejecting QED gate. No prebuilt binaries yet."
     },
     {
       "file": "social/fmath-og-en.png",
@@ -106,9 +106,9 @@
       "tag": null,
       "width": 1200,
       "height": 630,
-      "bytes": 71616,
-      "sha256": "acf65d3ec8e54c133cad90f9a7f04795e43aa17e2caae4dad42d306d6223258d",
-      "alt": "fmath card stamped BLUEPRINT: Proof states. QED clarity. Lean 4 proof states and spec-to-proof loops on the planned native core. No public binary yet."
+      "bytes": 83875,
+      "sha256": "f8b583c534e6f1f0f64b530968d71fcd697b3c9d3ce432fcdf611b7a7c2b2f50",
+      "alt": "fmath card stamped SOURCE PREVIEW: Exact arithmetic. Fail-closed proofs. v0.1.0 public Rust source with exact rationals, counterexamples, and a Lean 4 sorry-rejecting QED gate. No prebuilt binaries yet."
     },
     {
       "file": "social/fmath-og-tr.png",
@@ -119,9 +119,48 @@
       "tag": null,
       "width": 1200,
       "height": 630,
-      "bytes": 71694,
-      "sha256": "71351edfb3572b1fc7205d5530310df02734e463fe1c7a52e1da3132fea70f8b",
-      "alt": "TASLAK damgalı fmath kartı: Kanıt durumları. QED netliği. Planlanan yerel çekirdekte Lean 4 kanıt durumları ve kanıta döngüler. Henüz herkese açık ikili yok."
+      "bytes": 79460,
+      "sha256": "b65d7496c73eea08e33c85b306921ab4798e717e211c743d0363956a36c38bd8",
+      "alt": "KAYNAK ÖNİZLEME damgalı fmath kartı: Kesin aritmetik. Kapalı kalan kanıtlar. v0.1.0 açık Rust kaynağı; kesin rasyoneller, karşı örnekler ve sorry reddeden Lean 4 QED kapısı. Henüz hazır ikili yok."
+    },
+    {
+      "file": "social/freverse-github-social.png",
+      "product": "freverse",
+      "locale": "en",
+      "theme": "dark",
+      "variant": "github",
+      "tag": null,
+      "width": 1280,
+      "height": 640,
+      "bytes": 81500,
+      "sha256": "10f5239ac4488e02ead7b8c22cb0cd317980881ecab35aa576493f37e37b2840",
+      "alt": "freverse card stamped BLUEPRINT: Tear down. Rebuild with proof. M0 architecture blueprint for evidence-backed reverse engineering and clean-room reconstruction in fcode. Acid Lime accent; no public repo or binary yet."
+    },
+    {
+      "file": "social/freverse-og-en.png",
+      "product": "freverse",
+      "locale": "en",
+      "theme": "dark",
+      "variant": "og",
+      "tag": null,
+      "width": 1200,
+      "height": 630,
+      "bytes": 80842,
+      "sha256": "e9b1962792edcbf0f1402432dcdab68687a0227733adb911fd8631e93ef79345",
+      "alt": "freverse card stamped BLUEPRINT: Tear down. Rebuild with proof. M0 architecture blueprint for evidence-backed reverse engineering and clean-room reconstruction in fcode. Acid Lime accent; no public repo or binary yet."
+    },
+    {
+      "file": "social/freverse-og-tr.png",
+      "product": "freverse",
+      "locale": "tr",
+      "theme": "dark",
+      "variant": "og",
+      "tag": null,
+      "width": 1200,
+      "height": 630,
+      "bytes": 80786,
+      "sha256": "69c03085e49bd5f39d645aed9ed687363bdcf3eb6b31cf94ba32b90717dba78e",
+      "alt": "TASLAK damgalı freverse kartı: Parçala. Kanıtla yeniden kur. fcode içinde kanıta dayalı tersine mühendislik ve temiz oda yeniden kurma için M0 mimari taslağı. Acid Lime vurgu; henüz açık depo ya da ikili yok."
     },
     {
       "file": "social/fsecurity-github-social.png",
@@ -132,9 +171,9 @@
       "tag": null,
       "width": 1280,
       "height": 640,
-      "bytes": 79592,
-      "sha256": "d9706bdf2fdf4b5a79889fef1849fab66317321b20998212068760a8ea78d7e0",
-      "alt": "fsecurity card stamped BLUEPRINT: Focused audits. Scope guard. Scoped recon and audit passes that stay inside scope. No public binary yet."
+      "bytes": 93074,
+      "sha256": "f3dfd65287e0a253a5f3db88f9e70dd5d1fe33154c76c831741e2b33aa46630b",
+      "alt": "fsecurity card stamped SOURCE PREVIEW: Scoped audits. Fail-closed guard. v0.1.0 public Rust source with Scope Guard, redacted evidence ledger, SARIF, and /sec-audit plus /hack modes for fcode. No prebuilt binaries yet."
     },
     {
       "file": "social/fsecurity-og-en.png",
@@ -145,9 +184,9 @@
       "tag": null,
       "width": 1200,
       "height": 630,
-      "bytes": 79369,
-      "sha256": "537980f5a49ac61b50a783a76e2c27f782c44416e2b1d3f9d9996a4f6cd14ac8",
-      "alt": "fsecurity card stamped BLUEPRINT: Focused audits. Scope guard. Scoped recon and audit passes that stay inside scope. No public binary yet."
+      "bytes": 90118,
+      "sha256": "bab6c2ef90e173e8ddf14f93fbed6dda94d9938c114ab90f4cbe3fdaa20e4c8d",
+      "alt": "fsecurity card stamped SOURCE PREVIEW: Scoped audits. Fail-closed guard. v0.1.0 public Rust source with Scope Guard, redacted evidence ledger, SARIF, and /sec-audit plus /hack modes for fcode. No prebuilt binaries yet."
     },
     {
       "file": "social/fsecurity-og-tr.png",
@@ -158,9 +197,9 @@
       "tag": null,
       "width": 1200,
       "height": 630,
-      "bytes": 81009,
-      "sha256": "4e5b35e4395c91939cbe427c09e019c276f7439d712be43eda0597cad543896f",
-      "alt": "TASLAK damgalı fsecurity kartı: Odaklı denetimler. Kapsam koruması. Belirlenen kapsamda keşif ve sınır dışına çıkmayan koruma hatları. Henüz herkese açık ikili yok."
+      "bytes": 88778,
+      "sha256": "e152438c35611a09e395ccf6b6a6f9a8789302cfb58643284ea786a0b5959e8f",
+      "alt": "KAYNAK ÖNİZLEME damgalı fsecurity kartı: Kapsamlı denetim. Kapalı kalan koruma. v0.1.0 açık Rust kaynağı; Scope Guard, gizlenmiş kanıt defteri, SARIF ve fcode için /sec-audit ile /hack kipleri. Henüz hazır ikili yok."
     },
     {
       "file": "social/ftooling-github-social.png",
@@ -171,9 +210,9 @@
       "tag": null,
       "width": 1280,
       "height": 640,
-      "bytes": 78106,
-      "sha256": "a6fc5996a253c1d48340c61532df597cca0bb3a946905f73485ed6f9f2af9d34",
-      "alt": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fmath and fsecurity are in design."
+      "bytes": 85483,
+      "sha256": "b95668dc6b53a7fa4d2b12748347d4e688e305c629f533200228cb0568f4dbb9",
+      "alt": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fsecurity, fmath, and vertical-template are public source previews, freverse is M0."
     },
     {
       "file": "social/ftooling-og-en.png",
@@ -184,9 +223,9 @@
       "tag": null,
       "width": 1200,
       "height": 630,
-      "bytes": 78972,
-      "sha256": "a16512165529d4f9f79d48b377cfc96755c072a438167d10a5a9efade385e670",
-      "alt": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fmath and fsecurity are in design."
+      "bytes": 87267,
+      "sha256": "8e1fe2367876174549fcecf15e48d4d375b42eabf627aa2880558d100a7fe24e",
+      "alt": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fsecurity, fmath, and vertical-template are public source previews, freverse is M0."
     },
     {
       "file": "social/ftooling-og-tr.png",
@@ -197,9 +236,48 @@
       "tag": null,
       "width": 1200,
       "height": 630,
-      "bytes": 71408,
-      "sha256": "c9a61b9f998090817d4f42fa8930ec213b3bc4411ff4638694c69d885fb2ec76",
-      "alt": "ftooling kartı: Zorlu alanlar için otonom ajan araçları. Tek yerel Rust çekirdeği; fcode yayında, fmath ve fsecurity tasarım aşamasında."
+      "bytes": 79040,
+      "sha256": "5be67884bc538903be568531fcf325e333aee742c6778724b1d9530f007eb9d6",
+      "alt": "ftooling kartı: Zorlu alanlar için otonom ajan araçları. Tek yerel Rust çekirdeği; fcode yayında, fsecurity, fmath ve vertical-template açık kaynak önizlemesi, freverse M0."
+    },
+    {
+      "file": "social/vertical-template-github-social.png",
+      "product": "vertical-template",
+      "locale": "en",
+      "theme": "dark",
+      "variant": "github",
+      "tag": null,
+      "width": 1280,
+      "height": 640,
+      "bytes": 86725,
+      "sha256": "440411b537a475a0dbbeb23b50b077539b17659be3973e9e79cef6bb19359dfe",
+      "alt": "vertical-template card stamped TEMPLATE: One template. Every vertical. v0.1.0 public Rust template for fcode Vertical Pack v2 with locked MCP panels, manifest validation, hydration script, and Steel Slate defaults."
+    },
+    {
+      "file": "social/vertical-template-og-en.png",
+      "product": "vertical-template",
+      "locale": "en",
+      "theme": "dark",
+      "variant": "og",
+      "tag": null,
+      "width": 1200,
+      "height": 630,
+      "bytes": 83136,
+      "sha256": "1418df943652d5bc957658e76e37437c95f132f673e8faa03f11d9c30faf83c4",
+      "alt": "vertical-template card stamped TEMPLATE: One template. Every vertical. v0.1.0 public Rust template for fcode Vertical Pack v2 with locked MCP panels, manifest validation, hydration script, and Steel Slate defaults."
+    },
+    {
+      "file": "social/vertical-template-og-tr.png",
+      "product": "vertical-template",
+      "locale": "tr",
+      "theme": "dark",
+      "variant": "og",
+      "tag": null,
+      "width": 1200,
+      "height": 630,
+      "bytes": 79977,
+      "sha256": "e79d13095c38874e63504caee26c8c1cf591aa4a72a0a2bb50ea94fca82c8334",
+      "alt": "ŞABLON damgalı vertical-template kartı: Tek şablon. Her dikey. fcode Vertical Pack v2 için v0.1.0 açık Rust şablonu; kilitli MCP panelleri, manifest doğrulaması, kurulum betiği ve Steel Slate varsayılanları."
     }
   ]
 }

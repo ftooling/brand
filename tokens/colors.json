@@ -75,6 +75,22 @@
       "accent_ink_light": "#b45309",
       "accent_soft_dark": "rgba(245, 158, 11, 0.16)",
       "accent_soft_light": "rgba(180, 83, 9, 0.12)"
+    },
+    "vertical-template": {
+      "accent_name": "Steel Slate",
+      "accent": "#64748b",
+      "accent_ink_dark": "#94a3b8",
+      "accent_ink_light": "#475569",
+      "accent_soft_dark": "rgba(100, 116, 139, 0.18)",
+      "accent_soft_light": "rgba(71, 85, 105, 0.12)"
+    },
+    "freverse": {
+      "accent_name": "Acid Lime",
+      "accent": "#84cc16",
+      "accent_ink_dark": "#a3e635",
+      "accent_ink_light": "#4d7c0f",
+      "accent_soft_dark": "rgba(132, 204, 22, 0.16)",
+      "accent_soft_light": "rgba(77, 124, 15, 0.12)"
     }
   },
   "typography": {
@@ -109,6 +125,11 @@
     "light_ink_secondary_on_bg": "8.28:1",
     "light_accent_ink_on_bg": "5.15:1",
     "light_cobalt_ink_on_bg": "5.35:1",
-    "light_amber_ink_on_bg": "4.60:1"
+    "light_amber_ink_on_bg": "4.60:1",
+    "dark_slate_ink_on_bg": "7.60:1",
+    "light_slate_ink_on_bg": "6.95:1",
+    "dark_lime_base_on_bg": "9.86:1",
+    "dark_lime_ink_on_bg": "12.92:1",
+    "light_lime_ink_on_bg": "4.58:1"
   }
 }
