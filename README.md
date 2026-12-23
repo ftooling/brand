@@ -15,12 +15,12 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `ftooling` | `f*cktooling` | Obsidian & Bone White + Signal Red `#E5484D` | active | Parent organization: raw, high-contrast, local-first engineering foundation |
 | `fcode` | `f*ckcode` | Signal Red `#E5484D` | shipped | Native Rust coding agent: surgical diffs, speed, compiler heat |
-| `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | source | Scope-bound security audit vertical: fail-closed Scope Guard, evidence ledger, SARIF |
-| `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | source | Formal verification vertical: exact rationals, counterexamples, Lean 4 QED gate |
+| `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | preview | Scope-bound security audit vertical: fail-closed Scope Guard, evidence ledger, SARIF |
+| `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | preview | Formal verification vertical: exact rationals, counterexamples, Lean 4 QED gate |
 | `vertical-template` | `vertical-template` | Steel Slate `#64748B` | template | Reusable Rust Vertical Pack v2 template for fcode |
 | `freverse` | `f*ckreverse` | Acid Lime `#84CC16` | blueprint | Reverse engineering and clean-room reconstruction vertical (M0) |
 
-`fcode` is the only product with GitHub release binaries. `fsecurity`, `fmath`, and `vertical-template` publish v0.1.0 source repositories with no prebuilt release binaries; `freverse` is an M0 blueprint with no public repo or binary. Never present them as available installers.
+`fcode` is the only cross-platform shipped product, with Linux, macOS, and Windows installers. `fsecurity` and `fmath` publish Linux v0.1.0 preview release artifacts with `SHA256SUMS.txt`; other platforms build from source. `vertical-template` publishes a v0.1.0 source release with no binary assets; `freverse` is an M0 blueprint with no public repo or binary. Never invent platforms or assets.
 
 ## Contents
 
@@ -88,11 +88,11 @@ Committed suite (all under 300 KB, PNG, opaque surface):
 | `social/<slug>-og-en.png`, `social/<slug>-og-tr.png` | `1200x630` | Open Graph and URL previews for all six slugs in EN and TR |
 | `social/<slug>-github-social.png` | `1280x640` | GitHub repository Settings -> Social preview for each slug |
 | `social/announcements/fcode-announce-16x9-en.png` | `1200x675` | 16:9 announcement template sample |
-| `social/announcements/fsecurity-announce-square-tr.png` | `1080x1080` | Square announcement template sample with `KAYNAK ÖNİZLEME` stamp |
-| `social/announcements/fmath-announce-square-en-light.png` | `1080x1080` | Square announcement template sample in Bone Light with `SOURCE PREVIEW` stamp |
+| `social/announcements/fsecurity-announce-square-tr.png` | `1080x1080` | Square announcement template sample with `ÖNİZLEME SÜRÜMÜ` stamp |
+| `social/announcements/fmath-announce-square-en-light.png` | `1080x1080` | Square announcement template sample in Bone Light with `PREVIEW RELEASE` stamp |
 | `social/manifest.json` | JSON | Deterministic index of product, locale, theme, variant, dimensions, bytes, sha256, and alt text |
 
-Source-preview products (`fsecurity`, `fmath`), the template (`vertical-template`), and blueprint (`freverse`) are stamped `SOURCE PREVIEW` / `TEMPLATE` / `BLUEPRINT` in English and `KAYNAK ÖNİZLEME` / `ŞABLON` / `TASLAK` in Turkish. Alt text for every card is available at `social.products.<slug>.alt[locale]`. Do not commit version-specific release cards that go stale; render them with `--tag` on release day. See [GUIDELINES.md](GUIDELINES.md) and [docs/WEB_SYSTEM.md](docs/WEB_SYSTEM.md).
+Preview products (`fsecurity`, `fmath`), the template (`vertical-template`), and blueprint (`freverse`) are stamped `PREVIEW RELEASE` / `TEMPLATE` / `BLUEPRINT` in English and `ÖNİZLEME SÜRÜMÜ` / `ŞABLON` / `TASLAK` in Turkish. Alt text for every card is available at `social.products.<slug>.alt[locale]`. Do not commit version-specific release cards that go stale; render them with `--tag` on release day. See [GUIDELINES.md](GUIDELINES.md) and [docs/WEB_SYSTEM.md](docs/WEB_SYSTEM.md).
 
 ## Regenerate assets
 

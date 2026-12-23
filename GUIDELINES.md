@@ -8,12 +8,12 @@ Shared marks, tokens, typography, voice, and the web system contract for `ftooli
 | :--- | :--- | :--- | :--- | :--- |
 | `ftooling` | `f*cktooling` | Obsidian & Bone White + Signal Red `#E5484D` | Parent organization: raw, high-contrast, local-first engineering foundation | active |
 | `fcode` | `f*ckcode` | Signal Red `#E5484D` | Native Rust coding agent: surgical diffs, speed, compiler heat | shipped |
-| `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | Scope-bound security audit vertical: fail-closed Scope Guard, evidence ledger, SARIF. Deliberately avoids Matrix-green cliches | source |
-| `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | Formal verification vertical: exact rationals, counterexamples, Lean 4 QED gate | source |
+| `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | Scope-bound security audit vertical: fail-closed Scope Guard, evidence ledger, SARIF. Deliberately avoids Matrix-green cliches | preview |
+| `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | Formal verification vertical: exact rationals, counterexamples, Lean 4 QED gate | preview |
 | `vertical-template` | `vertical-template` | Steel Slate `#64748B` | Reusable Rust Vertical Pack v2 template for fcode | template |
 | `freverse` | `f*ckreverse` | Acid Lime `#84CC16` | Reverse engineering and clean-room reconstruction vertical | blueprint |
 
-Honesty rule: only `fcode` has a GitHub release with prebuilt installers. `fsecurity` (v0.1.0), `fmath` (v0.1.0), and `vertical-template` (v0.1.0) are public source repositories with no prebuilt release binaries; copy must say "build from source" and never invent release artifacts. `freverse` is an M0 architecture blueprint with no public repo or binary. Copy and interfaces must keep these boundaries explicit.
+Honesty rule: `fcode` is the only cross-platform shipped product, with Linux, macOS, and Windows installers. `fsecurity` (v0.1.0) and `fmath` (v0.1.0) publish Linux preview release artifacts with `SHA256SUMS.txt`; other platforms build from source. `vertical-template` (v0.1.0) publishes a source release with no binary assets. `freverse` is an M0 architecture blueprint with no public repo or binary. Copy and interfaces must keep these boundaries explicit and never invent platforms or assets.
 
 ## Marks
 
@@ -121,7 +121,7 @@ Rules:
 - PNG only, opaque RGB surface (no transparency, no WebP or AVIF for unfurl bots), flat Obsidian Dark `#090D12` or Bone Light `#F4F5F7`, 1px hairline grid only.
 
 ### Structure
-- Top row: canonical square mark, formal product wordmark, parent `ftooling` tag on product cards, and a status stamp: `PARENT ORG` / `SHIPPED` / `SOURCE PREVIEW` / `TEMPLATE` / `BLUEPRINT` (TR: `ÇATI KURULUŞ` / `YAYINDA` / `KAYNAK ÖNİZLEME` / `ŞABLON` / `TASLAK`). Blueprint stamps use a 2px accent border so they read at thumbnail scale.
+- Top row: canonical square mark, formal product wordmark, parent `ftooling` tag on product cards, and a status stamp: `PARENT ORG` / `SHIPPED` / `PREVIEW RELEASE` / `TEMPLATE` / `BLUEPRINT` (TR: `ÇATI KURULUŞ` / `YAYINDA` / `ÖNİZLEME SÜRÜMÜ` / `ŞABLON` / `TASLAK`). Blueprint stamps use a 2px accent border so they read at thumbnail scale.
 - Body: accent kicker in IBM Plex Mono, two-line Archivo 800 headline with the second line in the product accent ink, and a single-sentence subline. Headline size auto-fits the content width without wrapping.
 - Footer: hairline divider with 2 or 3 mono facts and the formal domain (`ftooling.dev`, `ftooling.dev/fcode`).
 - Announcement variants replace the status chip with a tag box: `STATUS` + status label by default, or `RELEASE` + `--tag` value (for example `v1.0.5`).
@@ -129,7 +129,7 @@ Rules:
 ### Copy, theme, and honesty rules
 - All copy lives in `social.products.<slug>` in `tokens/brand-copy.json` (eyebrow, `headline` pair, `sub`, `facts`, `alt`, `domain`, `repo`) for both `en` and `tr`. Adding a product needs tokens and copy only; no layout edits.
 - Formal spelling only in cards and alt text. Never use the playful `f*ck` spelling in social metadata or exported images.
-- `fsecurity` and `fmath` cards carry the `SOURCE PREVIEW` / `KAYNAK ÖNİZLEME` stamp, name v0.1.0 public source, and state that no prebuilt binaries exist. `vertical-template` carries the `TEMPLATE` / `ŞABLON` stamp. `freverse` carries the `BLUEPRINT` / `TASLAK` stamp and states that no public repo or binary exists. Never add install commands, fake versions, or download links for products without release artifacts.
+- `fsecurity` and `fmath` cards carry the `PREVIEW RELEASE` / `ÖNİZLEME SÜRÜMÜ` stamp and name the v0.1.0 Linux release artifacts with `SHA256SUMS.txt`. `vertical-template` carries the `TEMPLATE` / `ŞABLON` stamp and says it is a source release with no binaries. `freverse` carries the `BLUEPRINT` / `TASLAK` stamp and states that no public repo or binary exists. Never add fake versions, fake assets, or unlisted platforms.
 - Turkish glyphs (ı, İ, ş, ğ, ç, ö, ü) must come from the self-hosted Archivo and IBM Plex Mono latin-ext faces. Verify contrast on both themes with the values in `tokens/colors.json`.
 - No gradients beyond the 1px hairline grid, no blobs, glow, shadows, glass, emoji, stock art, fake metrics, or hype phrases from the ban list.
 - Do not commit version-specific release cards that go stale; `--tag` renders are release-day artifacts for the announcement folder or release posts. Update / bump the filename when card copy changes so scrapers re-fetch.
@@ -169,7 +169,7 @@ Forbidden on ftooling surfaces:
 - Emoji bullet lists or emoji icons. Use open vector icons (Lucide, ISC) or canonical brand marks.
 - Hype phrases from `tokens/brand-copy.json` (`revolutionary`, `supercharge`, `unleash`, `unlock`, `empower`, `leverage`, `next-gen`, `ai magic`, `game-changer`, `world-class`, `seamless`, `cutting-edge`).
 - Three identical feature cards in a row, colored side-border strips, nested cards, centered template heroes with all-caps eyebrows on every section.
-- Fabricated benchmarks, stars, customer logos, or shipped claims for products without release artifacts.
+- Fabricated benchmarks, stars, customer logos, release assets, or platform support that a repository does not ship.
 
 ## Web system contract
 

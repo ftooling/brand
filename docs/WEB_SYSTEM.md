@@ -123,7 +123,7 @@ Both sites must share these measurements so navigating between `/` and `/fcode/`
 ## 9. Content and truth rules
 
 - Every number, version, command output, and capability comes from a repository file, release metadata, benchmark JSON, or a verified local run. No invented metrics or screenshots.
-- Status honesty: `fcode` is shipped (GitHub release). `fsecurity`, `fmath`, and `vertical-template` are public source at v0.1.0 with no prebuilt release binaries; copy must say build from source and keep release links honest. `freverse` is an M0 blueprint with no public repo or binary.
+- Status honesty: `fcode` is shipped with cross-platform installers. `fsecurity` and `fmath` publish Linux v0.1.0 preview release artifacts with `SHA256SUMS.txt`; other platforms build from source. `vertical-template` publishes a v0.1.0 source release with no binary assets. `freverse` is an M0 blueprint with no public repo or binary. Copy must match the shipped assets and platforms and keep release links honest.
 - Voice: direct, technical, evidence-first, dry humor. No banned hype phrases, no em dashes (U+2014), no emoji, no purple/violet/indigo gradients.
 
 ## 10. Verification checklist for Wave 2 (`fcode/website`)

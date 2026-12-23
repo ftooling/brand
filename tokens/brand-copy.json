@@ -78,7 +78,7 @@
       "formal": "fsecurity",
       "playful": "f*cksecurity",
       "kind": "product",
-      "status": "source",
+      "status": "preview",
       "accent": "Signal Amber",
       "accent_hex": "#F59E0B",
       "meaning": {
@@ -96,7 +96,7 @@
       "formal": "fmath",
       "playful": "f*ckmath",
       "kind": "product",
-      "status": "source",
+      "status": "preview",
       "accent": "Proof Cobalt",
       "accent_hex": "#3B82F6",
       "meaning": {
@@ -211,9 +211,9 @@
           "en": "SHIPPED",
           "tr": "YAYINDA"
         },
-        "source": {
-          "en": "SOURCE PREVIEW",
-          "tr": "KAYNAK ÖNİZLEME"
+        "preview": {
+          "en": "PREVIEW RELEASE",
+          "tr": "ÖNİZLEME SÜRÜMÜ"
         },
         "template": {
           "en": "TEMPLATE",
@@ -254,8 +254,8 @@
           ]
         },
         "sub": {
-          "en": "One native Rust core. fcode is shipped; fsecurity, fmath, and vertical-template are public source previews; freverse is M0.",
-          "tr": "Tek yerel Rust çekirdeği. fcode yayında; fsecurity, fmath ve vertical-template açık kaynak önizlemesi; freverse M0."
+          "en": "One native Rust core. fcode is shipped; fsecurity and fmath ship v0.1.0 preview releases; vertical-template is a v0.1.0 source template; freverse is M0.",
+          "tr": "Tek yerel Rust çekirdeği. fcode yayında; fsecurity ve fmath v0.1.0 önizleme sürümleri yayınlıyor; vertical-template v0.1.0 kaynak şablonu; freverse M0."
         },
         "facts": {
           "en": [
@@ -270,8 +270,8 @@
           ]
         },
         "alt": {
-          "en": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fsecurity, fmath, and vertical-template are public source previews, freverse is M0.",
-          "tr": "ftooling kartı: Zorlu alanlar için otonom ajan araçları. Tek yerel Rust çekirdeği; fcode yayında, fsecurity, fmath ve vertical-template açık kaynak önizlemesi, freverse M0."
+          "en": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fsecurity and fmath ship v0.1.0 preview releases, vertical-template is a v0.1.0 source template, freverse is M0.",
+          "tr": "ftooling kartı: Zorlu alanlar için otonom ajan araçları. Tek yerel Rust çekirdeği; fcode yayında, fsecurity ve fmath v0.1.0 önizleme sürümleri yayınlıyor, vertical-template v0.1.0 kaynak şablonu, freverse M0."
         }
       },
       "fcode": {
@@ -330,24 +330,24 @@
           ]
         },
         "sub": {
-          "en": "v0.1.0 public Rust source: Scope Guard, redacted evidence ledger, SARIF, and /sec-audit plus /hack modes for fcode. No prebuilt binaries yet.",
-          "tr": "v0.1.0 açık Rust kaynağı: Scope Guard, gizlenmiş kanıt defteri, SARIF ve fcode için /sec-audit ile /hack kipleri. Henüz hazır ikili yok."
+          "en": "v0.1.0 Linux release: Scope Guard, redacted evidence ledger, SARIF, and /sec-audit plus /hack modes for fcode. Tarball plus SHA256SUMS.txt.",
+          "tr": "v0.1.0 Linux sürümü: Scope Guard, gizlenmiş kanıt defteri, SARIF ve fcode için /sec-audit ile /hack kipleri. Arşiv ve SHA256SUMS.txt."
         },
         "facts": {
           "en": [
-            "v0.1.0 source",
+            "v0.1.0 release",
             "Fail-closed scope",
-            "No prebuilt binaries"
+            "Linux x86_64 tarball"
           ],
           "tr": [
-            "v0.1.0 kaynak",
+            "v0.1.0 sürüm",
             "Kapalı kalan kapsam",
-            "Hazır ikili yok"
+            "Linux x86_64 arşivi"
           ]
         },
         "alt": {
-          "en": "fsecurity card stamped SOURCE PREVIEW: Scoped audits. Fail-closed guard. v0.1.0 public Rust source with Scope Guard, redacted evidence ledger, SARIF, and /sec-audit plus /hack modes for fcode. No prebuilt binaries yet.",
-          "tr": "KAYNAK ÖNİZLEME damgalı fsecurity kartı: Kapsamlı denetim. Kapalı kalan koruma. v0.1.0 açık Rust kaynağı; Scope Guard, gizlenmiş kanıt defteri, SARIF ve fcode için /sec-audit ile /hack kipleri. Henüz hazır ikili yok."
+          "en": "fsecurity card stamped PREVIEW RELEASE: Scoped audits. Fail-closed guard. v0.1.0 Linux x86_64 release with Scope Guard, redacted evidence ledger, SARIF, /sec-audit plus /hack modes, and SHA256SUMS.txt.",
+          "tr": "ÖNİZLEME SÜRÜMÜ damgalı fsecurity kartı: Kapsamlı denetim. Kapalı kalan koruma. v0.1.0 Linux x86_64 sürümü; Scope Guard, gizlenmiş kanıt defteri, SARIF, /sec-audit ile /hack kipleri ve SHA256SUMS.txt."
         }
       },
       "fmath": {
@@ -368,24 +368,24 @@
           ]
         },
         "sub": {
-          "en": "v0.1.0 public Rust source: exact rationals, counterexamples, and a Lean 4 sorry-rejecting QED gate. No prebuilt binaries yet.",
-          "tr": "v0.1.0 açık Rust kaynağı: kesin rasyoneller, karşı örnekler ve sorry reddeden Lean 4 QED kapısı. Henüz hazır ikili yok."
+          "en": "v0.1.0 Linux release: exact rationals, counterexamples, and a Lean 4 sorry-rejecting QED gate. Binaries, plugin, and SHA256SUMS.txt.",
+          "tr": "v0.1.0 Linux sürümü: kesin rasyoneller, karşı örnekler ve sorry reddeden Lean 4 QED kapısı. İkili, eklenti ve SHA256SUMS.txt."
         },
         "facts": {
           "en": [
-            "v0.1.0 source",
-            "Lean 4 + Z3",
-            "No prebuilt binaries"
+            "v0.1.0 release",
+            "Lean 4 + Z3 gate",
+            "Linux binaries + checksums"
           ],
           "tr": [
-            "v0.1.0 kaynak",
-            "Lean 4 + Z3",
-            "Hazır ikili yok"
+            "v0.1.0 sürüm",
+            "Lean 4 + Z3 kapısı",
+            "Linux ikili + sağlama"
           ]
         },
         "alt": {
-          "en": "fmath card stamped SOURCE PREVIEW: Exact arithmetic. Fail-closed proofs. v0.1.0 public Rust source with exact rationals, counterexamples, and a Lean 4 sorry-rejecting QED gate. No prebuilt binaries yet.",
-          "tr": "KAYNAK ÖNİZLEME damgalı fmath kartı: Kesin aritmetik. Kapalı kalan kanıtlar. v0.1.0 açık Rust kaynağı; kesin rasyoneller, karşı örnekler ve sorry reddeden Lean 4 QED kapısı. Henüz hazır ikili yok."
+          "en": "fmath card stamped PREVIEW RELEASE: Exact arithmetic. Fail-closed proofs. v0.1.0 Linux release with exact rationals, counterexamples, a Lean 4 sorry-rejecting QED gate, binaries, plugin, and SHA256SUMS.txt.",
+          "tr": "ÖNİZLEME SÜRÜMÜ damgalı fmath kartı: Kesin aritmetik. Kapalı kalan kanıtlar. v0.1.0 Linux sürümü; kesin rasyoneller, karşı örnekler, sorry reddeden Lean 4 QED kapısı, ikili, eklenti ve SHA256SUMS.txt."
         }
       },
       "vertical-template": {
@@ -406,24 +406,24 @@
           ]
         },
         "sub": {
-          "en": "v0.1.0 public Rust template for fcode Vertical Pack v2: locked MCP panels, manifest validation, hydration script, Steel Slate defaults.",
-          "tr": "fcode Vertical Pack v2 için v0.1.0 açık Rust şablonu: kilitli MCP panelleri, manifest doğrulaması, kurulum betiği, Steel Slate varsayılanları."
+          "en": "v0.1.0 source release for fcode Vertical Pack v2: locked MCP panels, manifest validation, hydration script, Steel Slate defaults. Template only; no binaries.",
+          "tr": "fcode Vertical Pack v2 için v0.1.0 kaynak sürümü: kilitli MCP panelleri, manifest doğrulaması, kurulum betiği, Steel Slate varsayılanları. Yalnızca şablon; ikili yok."
         },
         "facts": {
           "en": [
-            "v0.1.0 source",
+            "v0.1.0 release",
             "Vertical Pack v2",
-            "Steel Slate #64748B"
+            "Template, no binaries"
           ],
           "tr": [
-            "v0.1.0 kaynak",
+            "v0.1.0 sürüm",
             "Vertical Pack v2",
-            "Steel Slate #64748B"
+            "Şablon, ikili yok"
           ]
         },
         "alt": {
-          "en": "vertical-template card stamped TEMPLATE: One template. Every vertical. v0.1.0 public Rust template for fcode Vertical Pack v2 with locked MCP panels, manifest validation, hydration script, and Steel Slate defaults.",
-          "tr": "ŞABLON damgalı vertical-template kartı: Tek şablon. Her dikey. fcode Vertical Pack v2 için v0.1.0 açık Rust şablonu; kilitli MCP panelleri, manifest doğrulaması, kurulum betiği ve Steel Slate varsayılanları."
+          "en": "vertical-template card stamped TEMPLATE: One template. Every vertical. v0.1.0 source release for fcode Vertical Pack v2 with locked MCP panels, manifest validation, hydration script, Steel Slate defaults, and no binaries.",
+          "tr": "ŞABLON damgalı vertical-template kartı: Tek şablon. Her dikey. fcode Vertical Pack v2 için v0.1.0 kaynak sürümü; kilitli MCP panelleri, manifest doğrulaması, kurulum betiği, Steel Slate varsayılanları ve ikili yok."
         }
       },
       "freverse": {

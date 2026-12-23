@@ -28,8 +28,8 @@ SKIP_DIRS = {".git", "node_modules", "test-results", "playwright-report"}
 EXPECTED_PRODUCTS = {
     "ftooling": ("ftooling", "f*cktooling", "Signal Red", "#e5484d", "active"),
     "fcode": ("fcode", "f*ckcode", "Signal Red", "#e5484d", "shipped"),
-    "fmath": ("fmath", "f*ckmath", "Proof Cobalt", "#3b82f6", "source"),
-    "fsecurity": ("fsecurity", "f*cksecurity", "Signal Amber", "#f59e0b", "source"),
+    "fmath": ("fmath", "f*ckmath", "Proof Cobalt", "#3b82f6", "preview"),
+    "fsecurity": ("fsecurity", "f*cksecurity", "Signal Amber", "#f59e0b", "preview"),
     "vertical-template": ("vertical-template", "vertical-template", "Steel Slate", "#64748b", "template"),
     "freverse": ("freverse", "f*ckreverse", "Acid Lime", "#84cc16", "blueprint"),
 }
@@ -218,7 +218,7 @@ def check_social(copy: dict) -> None:
     expected_status_labels = {
         "active": {"en": "PARENT ORG", "tr": "ÇATI KURULUŞ"},
         "shipped": {"en": "SHIPPED", "tr": "YAYINDA"},
-        "source": {"en": "SOURCE PREVIEW", "tr": "KAYNAK ÖNİZLEME"},
+        "preview": {"en": "PREVIEW RELEASE", "tr": "ÖNİZLEME SÜRÜMÜ"},
         "template": {"en": "TEMPLATE", "tr": "ŞABLON"},
         "blueprint": {"en": "BLUEPRINT", "tr": "TASLAK"},
     }
@@ -264,7 +264,7 @@ def check_social(copy: dict) -> None:
         for lang in ("en", "tr"):
             alt = (item.get("alt", {}) or {}).get(lang, "")
             status = {p["slug"]: p["status"] for p in copy["products"]}.get(slug, "")
-            if status in {"source", "template", "blueprint"}:
+            if status in {"preview", "template", "blueprint"}:
                 stamp = status_labels[status][lang]
                 if stamp.lower() not in alt.lower():
                     fail(f"SOCIAL_ALT_STATUS_MISSING: {slug} {lang} ({stamp})")
