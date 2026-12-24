@@ -11,9 +11,9 @@ Shared marks, tokens, typography, voice, and the web system contract for `ftooli
 | `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | Scope-bound security audit vertical: fail-closed Scope Guard, evidence ledger, SARIF. Deliberately avoids Matrix-green cliches | preview |
 | `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | Formal verification vertical: exact rationals, counterexamples, Lean 4 QED gate | preview |
 | `vertical-template` | `vertical-template` | Steel Slate `#64748B` | Reusable Rust Vertical Pack v2 template for fcode | template |
-| `freverse` | `f*ckreverse` | Acid Lime `#84CC16` | Reverse engineering and clean-room reconstruction vertical | blueprint |
+| `freverse` | `f*ckreverse` | Acid Lime `#84CC16` | Static-first reverse engineering vertical: pure-Rust binary inspection, SQLite evidence ledger, locked MCP tools, static-only M0 boundary | preview |
 
-Honesty rule: `fcode` is the only cross-platform shipped product, with Linux, macOS, and Windows installers. `fsecurity` (v0.1.0) and `fmath` (v0.1.0) publish Linux preview release artifacts with `SHA256SUMS.txt`; other platforms build from source. `vertical-template` (v0.1.0) publishes a source release with no binary assets. `freverse` is an M0 architecture blueprint with no public repo or binary. Copy and interfaces must keep these boundaries explicit and never invent platforms or assets.
+Honesty rule: `fcode` is the only cross-platform shipped product, with Linux, macOS, and Windows installers. `fsecurity` (v0.1.0), `fmath` (v0.1.0), and `freverse` (v0.1.0) publish Linux preview release artifacts with `SHA256SUMS.txt`; other platforms build from source. `vertical-template` (v0.1.0) publishes a source release with no binary assets. `freverse` v0.1.0 is static-only and fail-closed: analyzed artifacts are parsed as bytes and never executed, debugged, or emulated. Copy and interfaces must keep these boundaries explicit and never invent platforms or assets.
 
 ## Marks
 
@@ -107,7 +107,7 @@ Rules:
 - Respect `prefers-reduced-motion` by removing the transition while keeping both faces readable and the toggle functional.
 - Only the pairs listed in `tokens/brand-copy.json` are valid. The playful prefix is always `f*ck` followed by the formal tail, never a doubled `c` after the asterisk.
 - Binaries, package IDs, URLs, installers, DNS records, and search metadata always use the formal spelling.
-- Header and footer `ftooling` wordmarks link to the active locale home (`/` or `/tr/`) and smooth-scroll to top when already there. The `fcode` wordmark links to `https://ftooling.dev/fcode/`. Public product wordmarks (`fsecurity`, `fmath`, `vertical-template`) link to their GitHub repositories. Blueprint wordmarks (`freverse`) are honest in-place toggles without fabricated repository links.
+- Header and footer `ftooling` wordmarks link to the active locale home (`/` or `/tr/`) and smooth-scroll to top when already there. The `fcode` wordmark links to `https://ftooling.dev/fcode/`. Public product wordmarks (`fsecurity`, `fmath`, `vertical-template`, `freverse`) link to their GitHub repositories. A blueprint wordmark, if one is ever added back, stays an honest in-place toggle without fabricated repository links.
 
 ## Social and URL preview cards
 
@@ -121,15 +121,15 @@ Rules:
 - PNG only, opaque RGB surface (no transparency, no WebP or AVIF for unfurl bots), flat Obsidian Dark `#090D12` or Bone Light `#F4F5F7`, 1px hairline grid only.
 
 ### Structure
-- Top row: canonical square mark, formal product wordmark, parent `ftooling` tag on product cards, and a status stamp: `PARENT ORG` / `SHIPPED` / `PREVIEW RELEASE` / `TEMPLATE` / `BLUEPRINT` (TR: `ÇATI KURULUŞ` / `YAYINDA` / `ÖNİZLEME SÜRÜMÜ` / `ŞABLON` / `TASLAK`). Blueprint stamps use a 2px accent border so they read at thumbnail scale.
+- Top row: canonical square mark, formal product wordmark, parent `ftooling` tag on product cards, and a status stamp: `PARENT ORG` / `SHIPPED` / `PREVIEW RELEASE` / `TEMPLATE` / `BLUEPRINT` (TR: `ÇATI KURULUŞ` / `YAYINDA` / `ÖNİZLEME SÜRÜMÜ` / `ŞABLON` / `TASLAK`). Blueprint stays defined as a reserved stamp with a 2px accent border for any future pre-release blueprint product.
 - Body: accent kicker in IBM Plex Mono, two-line Archivo 800 headline with the second line in the product accent ink, and a single-sentence subline. Headline size auto-fits the content width without wrapping.
 - Footer: hairline divider with 2 or 3 mono facts and the formal domain (`ftooling.dev`, `ftooling.dev/fcode`).
-- Announcement variants replace the status chip with a tag box: `STATUS` + status label by default, or `RELEASE` + `--tag` value (for example `v1.0.5`).
+- Announcement variants replace the status chip with a tag box: `STATUS` + status label by default, or `RELEASE` + `--tag` value (for example `v1.0.6`).
 
 ### Copy, theme, and honesty rules
 - All copy lives in `social.products.<slug>` in `tokens/brand-copy.json` (eyebrow, `headline` pair, `sub`, `facts`, `alt`, `domain`, `repo`) for both `en` and `tr`. Adding a product needs tokens and copy only; no layout edits.
 - Formal spelling only in cards and alt text. Never use the playful `f*ck` spelling in social metadata or exported images.
-- `fsecurity` and `fmath` cards carry the `PREVIEW RELEASE` / `ÖNİZLEME SÜRÜMÜ` stamp and name the v0.1.0 Linux release artifacts with `SHA256SUMS.txt`. `vertical-template` carries the `TEMPLATE` / `ŞABLON` stamp and says it is a source release with no binaries. `freverse` carries the `BLUEPRINT` / `TASLAK` stamp and states that no public repo or binary exists. Never add fake versions, fake assets, or unlisted platforms.
+- `fsecurity`, `fmath`, and `freverse` cards carry the `PREVIEW RELEASE` / `ÖNİZLEME SÜRÜMÜ` stamp and name the v0.1.0 Linux release artifacts with `SHA256SUMS.txt`. `vertical-template` carries the `TEMPLATE` / `ŞABLON` stamp and says it is a source release with no binaries. `freverse` states its static-only, fail-closed M0 boundary and points at `github.com/ftooling/freverse`. Never add fake versions, fake assets, or unlisted platforms.
 - Turkish glyphs (ı, İ, ş, ğ, ç, ö, ü) must come from the self-hosted Archivo and IBM Plex Mono latin-ext faces. Verify contrast on both themes with the values in `tokens/colors.json`.
 - No gradients beyond the 1px hairline grid, no blobs, glow, shadows, glass, emoji, stock art, fake metrics, or hype phrases from the ban list.
 - Do not commit version-specific release cards that go stale; `--tag` renders are release-day artifacts for the announcement folder or release posts. Update / bump the filename when card copy changes so scrapers re-fetch.

@@ -1,6 +1,6 @@
 # ftooling Web System Contract
 
-Status: v1.0 (2026-12-23)
+Status: v1.1 (2026-12-24)
 Consumers: `ftooling/ftooling.github.io` (`https://ftooling.dev`) and `ftooling/fcode` docs (`https://ftooling.dev/fcode/`).
 
 This contract is the single source of truth for web layout, component geometry, motion, and the interactive product showcase. Tokens live in `tokens/tokens.css` (color, type, spacing, radii, product accent scopes) and `tokens/web-system.css` (web layout and component variables).
@@ -69,7 +69,7 @@ The showcase replaces a static hero terminal. It is a real product surface, not 
 ### DOM and accessibility contract
 
 ```html
-<figure class="showcase" data-showcase data-product="fcode|fsecurity|fmath">
+<figure class="showcase" data-showcase data-product="fcode|fsecurity|fmath|freverse">
   <div class="showcase-tabs" role="tablist" aria-label="Product showcase">
     <button role="tab" id="showcase-tab-fcode" aria-controls="showcase-panel-fcode"
             aria-selected="true" tabindex="0" data-showcase-tab="fcode">fcode</button>
@@ -87,7 +87,7 @@ The showcase replaces a static hero terminal. It is a real product surface, not 
 - Copy control: `.showcase-copy` copies the active command or full step command set; state text changes to Copied/Kopyalandı and announces with `aria-live="polite"`.
 - Screenshots: real product captures only, `1px` border, `6px` radius, descriptive `alt`, explicit width/height or aspect ratio. Never compose fake UI mockups for the showcase.
 - Reduced motion: `@media (prefers-reduced-motion: reduce)` sets all showcase transitions to `none`, replay reveals every step immediately with no timer, and smooth scrolling is disabled.
-- Content: only ship tabs with real commands and outputs. Current tabs: `fcode` (CLI/TUI/Desktop + v1.0.6 features), `fsecurity` (`/sec-audit` + `/hack` Scope Guard and ledger), `fmath` (`/math` + `/prove` exact arithmetic and proof ledger). Each includes copyable commands. fcode includes real desktop/TUI screenshots.
+- Content: only ship tabs with real commands and outputs. Current tabs: `fcode` (CLI/TUI/Desktop + v1.0.6 features), `fsecurity` (`/sec-audit` + `/hack` Scope Guard and ledger), `fmath` (`/math` + `/prove` exact arithmetic and proof ledger), and `freverse` (`/reverse` + `/decompile` static binary inspection, evidence ledger, and static-only fail-closed boundary). Each includes copyable commands. fcode includes real desktop/TUI screenshots.
 - Weight budget: Vue component plus CSS under 12KB uncompressed, zero extra runtime dependencies, no canvas/WebGL/3D.
 
 ### Visual contract
@@ -123,7 +123,7 @@ Both sites must share these measurements so navigating between `/` and `/fcode/`
 ## 9. Content and truth rules
 
 - Every number, version, command output, and capability comes from a repository file, release metadata, benchmark JSON, or a verified local run. No invented metrics or screenshots.
-- Status honesty: `fcode` is shipped with cross-platform installers. `fsecurity` and `fmath` publish Linux v0.1.0 preview release artifacts with `SHA256SUMS.txt`; other platforms build from source. `vertical-template` publishes a v0.1.0 source release with no binary assets. `freverse` is an M0 blueprint with no public repo or binary. Copy must match the shipped assets and platforms and keep release links honest.
+- Status honesty: `fcode` is shipped with cross-platform installers. `fsecurity`, `fmath`, and `freverse` publish Linux v0.1.0 preview release artifacts with `SHA256SUMS.txt`; other platforms build from source. `vertical-template` publishes a v0.1.0 source release with no binary assets. `freverse` v0.1.0 is static-only and fail-closed: artifacts are parsed as bytes and never executed, debugged, or emulated, and dynamic requests fail closed. Copy must match the shipped assets and platforms and keep release links honest.
 - Voice: direct, technical, evidence-first, dry humor. No banned hype phrases, no em dashes (U+2014), no emoji, no purple/violet/indigo gradients.
 
 ## 10. Verification checklist for Wave 2 (`fcode/website`)

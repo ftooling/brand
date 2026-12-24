@@ -18,13 +18,13 @@
 | `fsecurity` | `f*cksecurity` | Signal Amber `#F59E0B` | preview | Scope-bound security audit vertical: fail-closed Scope Guard, evidence ledger, SARIF |
 | `fmath` | `f*ckmath` | Proof Cobalt `#3B82F6` | preview | Formal verification vertical: exact rationals, counterexamples, Lean 4 QED gate |
 | `vertical-template` | `vertical-template` | Steel Slate `#64748B` | template | Reusable Rust Vertical Pack v2 template for fcode |
-| `freverse` | `f*ckreverse` | Acid Lime `#84CC16` | blueprint | Reverse engineering and clean-room reconstruction vertical (M0) |
+| `freverse` | `f*ckreverse` | Acid Lime `#84CC16` | preview | Static-first reverse engineering vertical: pure-Rust binary inspection, SQLite evidence ledger, locked MCP tools, static-only M0 |
 
-`fcode` is the only cross-platform shipped product, with Linux, macOS, and Windows installers. `fsecurity` and `fmath` publish Linux v0.1.0 preview release artifacts with `SHA256SUMS.txt`; other platforms build from source. `vertical-template` publishes a v0.1.0 source release with no binary assets; `freverse` is an M0 blueprint with no public repo or binary. Never invent platforms or assets.
+`fcode` is the only cross-platform shipped product, with Linux, macOS, and Windows installers. `fsecurity`, `fmath`, and `freverse` publish Linux v0.1.0 preview release artifacts with `SHA256SUMS.txt`; other platforms build from source. `vertical-template` publishes a v0.1.0 source release with no binary assets. `freverse` v0.1.0 is static-only and fail-closed: artifacts are parsed as bytes and never executed, debugged, or emulated. Never invent platforms or assets.
 
 ## Contents
 
-- `marks/`: canonical parent `f` marks (`f-mark*.svg`), the three product mark families (`<slug>-mark*.svg`), 32-bit RGBA PNG exports, and multi-resolution `favicon.ico` sets.
+- `marks/`: canonical parent `f` marks (`f-mark*.svg`), the six-slug product mark families (`<slug>-mark*.svg`), 32-bit RGBA PNG exports, and multi-resolution `favicon.ico` sets for `fcode`, `fmath`, and `fsecurity`.
 - `fonts/`: self-hosted Archivo variable and IBM Plex Mono woff2 files (latin and latin-ext) with SIL OFL licenses.
 - `tokens/tokens.css`: Obsidian Dark (default) and Bone Light tokens, typography scale, spacing, radii, hairline, and product accent scopes for all six marks.
 - `tokens/web-system.css`: shared web layout, grid mask, component, showcase, and motion variables for `ftooling.dev` and `ftooling.dev/fcode/` (`--ft-web-*`).
@@ -71,7 +71,7 @@ node scripts/generate-social.mjs --help
 
 | Option | Values | Meaning |
 | :--- | :--- | :--- |
-| `--all` | flag | Default suite: 8 OG cards, 4 GitHub cards, 3 announcement samples, and `social/manifest.json` |
+| `--all` | flag | Default suite: 12 OG cards, 6 GitHub cards, 3 announcement samples, and `social/manifest.json` |
 | `--product` | `ftooling`, `fcode`, `fsecurity`, `fmath`, `vertical-template`, `freverse`, or any future slug in tokens | Product contract |
 | `--locale` | `en`, `tr` | Copy locale and Turkish diacritics |
 | `--theme` | `dark` (default), `light` | Obsidian Dark or Bone Light surface and on-light marks |
@@ -92,7 +92,7 @@ Committed suite (all under 300 KB, PNG, opaque surface):
 | `social/announcements/fmath-announce-square-en-light.png` | `1080x1080` | Square announcement template sample in Bone Light with `PREVIEW RELEASE` stamp |
 | `social/manifest.json` | JSON | Deterministic index of product, locale, theme, variant, dimensions, bytes, sha256, and alt text |
 
-Preview products (`fsecurity`, `fmath`), the template (`vertical-template`), and blueprint (`freverse`) are stamped `PREVIEW RELEASE` / `TEMPLATE` / `BLUEPRINT` in English and `ÖNİZLEME SÜRÜMÜ` / `ŞABLON` / `TASLAK` in Turkish. Alt text for every card is available at `social.products.<slug>.alt[locale]`. Do not commit version-specific release cards that go stale; render them with `--tag` on release day. See [GUIDELINES.md](GUIDELINES.md) and [docs/WEB_SYSTEM.md](docs/WEB_SYSTEM.md).
+Preview products (`fsecurity`, `fmath`, `freverse`) and the template (`vertical-template`) are stamped `PREVIEW RELEASE` / `TEMPLATE` in English and `ÖNİZLEME SÜRÜMÜ` / `ŞABLON` in Turkish; the blueprint labels remain reserved for future pre-release blueprints. Alt text for every card is available at `social.products.<slug>.alt[locale]`. Do not commit version-specific release cards that go stale; render them with `--tag` on release day. See [GUIDELINES.md](GUIDELINES.md) and [docs/WEB_SYSTEM.md](docs/WEB_SYSTEM.md).
 
 ## Regenerate assets
 
@@ -105,7 +105,7 @@ bash scripts/check-assets.sh
 
 ## Wordmark
 
-Formal wordmarks are `ftooling`, `fcode`, `fsecurity`, `fmath`, `vertical-template`, and `freverse`. Hovering, focusing, or clicking the wordmark reveals the playful `f*ck` spelling with zero layout shift (no playful variant for `vertical-template`). Header and footer `ftooling` wordmarks link to the active locale home (`/` or `/tr/`) and smooth-scroll to top when already there. The `fcode` wordmark links to `https://ftooling.dev/fcode/`; public product wordmarks link to their repositories; blueprint `freverse` stays an in-place toggle with no fabricated link. Only the pairs listed in `tokens/brand-copy.json` are valid. Binaries, package IDs, URLs, installers, DNS, social cards, and search metadata stay on the formal spelling.
+Formal wordmarks are `ftooling`, `fcode`, `fsecurity`, `fmath`, `vertical-template`, and `freverse`. Hovering, focusing, or clicking the wordmark reveals the playful `f*ck` spelling with zero layout shift (no playful variant for `vertical-template`). Header and footer `ftooling` wordmarks link to the active locale home (`/` or `/tr/`) and smooth-scroll to top when already there. The `fcode` wordmark links to `https://ftooling.dev/fcode/`; public product wordmarks (`fsecurity`, `fmath`, `vertical-template`, `freverse`) link to their repositories. Only the pairs listed in `tokens/brand-copy.json` are valid. Binaries, package IDs, URLs, installers, DNS, social cards, and search metadata stay on the formal spelling.
 
 See [GUIDELINES.md](GUIDELINES.md) for geometry, contrast, typography, social preview rules, and anti-slop rules.
 

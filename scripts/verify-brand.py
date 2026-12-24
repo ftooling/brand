@@ -9,7 +9,7 @@ Verifies:
 - square SVG marks (512 x 512 viewBox and dimensions)
 - colors.json, brand-copy.json, and tokens.css agree on palette and accents
 - every product has its four SVG variants plus RGBA raster exports
-- wordmark pairs and shipped/blueprint statuses match the brand contract
+- wordmark pairs and product statuses match the brand contract
 - the social contract, self-hosted fonts, manifest, and committed cards exist
 """
 
@@ -31,7 +31,7 @@ EXPECTED_PRODUCTS = {
     "fmath": ("fmath", "f*ckmath", "Proof Cobalt", "#3b82f6", "preview"),
     "fsecurity": ("fsecurity", "f*cksecurity", "Signal Amber", "#f59e0b", "preview"),
     "vertical-template": ("vertical-template", "vertical-template", "Steel Slate", "#64748b", "template"),
-    "freverse": ("freverse", "f*ckreverse", "Acid Lime", "#84cc16", "blueprint"),
+    "freverse": ("freverse", "f*ckreverse", "Acid Lime", "#84cc16", "preview"),
 }
 
 BANNED_TR_PHRASES = (

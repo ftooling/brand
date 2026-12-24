@@ -11,7 +11,7 @@
     "security": "security@ftooling.dev"
   },
   "wordmark": {
-    "contract": "formal-by-default with zero-layout-shift playful reveal; header and footer ftooling marks link to the locale home, fcode links to docs, public product marks link to their repositories, blueprint marks toggle in place",
+    "contract": "formal-by-default with zero-layout-shift playful reveal; header and footer ftooling marks link to the locale home, fcode links to docs, and public product marks link to their repositories",
     "playful_prefix": "f*ck",
     "reveal": [
       "hover",
@@ -132,18 +132,17 @@
       "formal": "freverse",
       "playful": "f*ckreverse",
       "kind": "product",
-      "status": "blueprint",
+      "status": "preview",
       "accent": "Acid Lime",
       "accent_hex": "#84CC16",
       "meaning": {
-        "en": "Reverse engineering and clean-room reconstruction vertical for fcode: tear down to evidence, rebuild with validation. M0 blueprint.",
-        "tr": "fcode için tersine mühendislik ve temiz oda yeniden kurma dikeyi: kanıta indir, doğrulayarak yeniden kur. M0 taslağı."
+        "en": "Static-first reverse engineering vertical for fcode: pure-Rust ELF, PE, and Mach-O inspection, SQLite evidence ledger, and ten schema-locked MCP tools. M0 is static-only and fail-closed.",
+        "tr": "fcode için statik öncelikli tersine mühendislik dikeyi: saf Rust ELF, PE ve Mach-O incelemesi, SQLite kanıt defteri ve on şema kilitli MCP aracı. M0 yalnızca statiktir ve kapalı kalır."
       },
       "mark_on_dark": "marks/freverse-mark-on-dark.svg",
       "mark_on_light": "marks/freverse-mark-on-light.svg",
-      "favicon": "marks/freverse-favicon.ico",
-      "url": "https://ftooling.dev/#verticals",
-      "repo": "https://github.com/ftooling"
+      "url": "https://github.com/ftooling/freverse",
+      "repo": "https://github.com/ftooling/freverse"
     }
   ],
   "voice": {
@@ -254,8 +253,8 @@
           ]
         },
         "sub": {
-          "en": "One native Rust core. fcode is shipped; fsecurity and fmath ship v0.1.0 preview releases; vertical-template is a v0.1.0 source template; freverse is M0.",
-          "tr": "Tek yerel Rust çekirdeği. fcode yayında; fsecurity ve fmath v0.1.0 önizleme sürümleri yayınlıyor; vertical-template v0.1.0 kaynak şablonu; freverse M0."
+          "en": "One native Rust core. fcode is shipped; fsecurity, fmath, and freverse ship v0.1.0 preview releases; vertical-template is a v0.1.0 source template.",
+          "tr": "Tek yerel Rust çekirdeği. fcode yayında; fsecurity, fmath ve freverse v0.1.0 önizleme sürümleri yayınlıyor; vertical-template v0.1.0 kaynak şablonu."
         },
         "facts": {
           "en": [
@@ -270,8 +269,8 @@
           ]
         },
         "alt": {
-          "en": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fsecurity and fmath ship v0.1.0 preview releases, vertical-template is a v0.1.0 source template, freverse is M0.",
-          "tr": "ftooling kartı: Zorlu alanlar için otonom ajan araçları. Tek yerel Rust çekirdeği; fcode yayında, fsecurity ve fmath v0.1.0 önizleme sürümleri yayınlıyor, vertical-template v0.1.0 kaynak şablonu, freverse M0."
+          "en": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fsecurity, fmath, and freverse ship v0.1.0 preview releases, vertical-template is a v0.1.0 source template.",
+          "tr": "ftooling kartı: Zorlu alanlar için otonom ajan araçları. Tek yerel Rust çekirdeği; fcode yayında, fsecurity, fmath ve freverse v0.1.0 önizleme sürümleri yayınlıyor, vertical-template v0.1.0 kaynak şablonu."
         }
       },
       "fcode": {
@@ -427,8 +426,8 @@
         }
       },
       "freverse": {
-        "domain": "ftooling.dev",
-        "repo": "github.com/ftooling",
+        "domain": "github.com/ftooling/freverse",
+        "repo": "github.com/ftooling/freverse",
         "eyebrow": {
           "en": "REVERSE ENGINEERING VERTICAL",
           "tr": "TERSİNE MÜHENDİSLİK DİKEYİ"
@@ -444,24 +443,24 @@
           ]
         },
         "sub": {
-          "en": "M0 architecture blueprint for evidence-backed reverse engineering and clean-room reconstruction in fcode. Acid Lime accent; no public repo or binary yet.",
-          "tr": "fcode içinde kanıta dayalı tersine mühendislik ve temiz oda yeniden kurma için M0 mimari taslağı. Acid Lime vurgu; henüz açık depo ya da ikili yok."
+          "en": "v0.1.0 Linux release: pure-Rust ELF, PE, and Mach-O inspection, SQLite evidence ledger, 10 MCP tools, and /reverse plus /decompile modes. Tarball plus SHA256SUMS.txt; static-only and fail-closed.",
+          "tr": "v0.1.0 Linux sürümü: saf Rust ELF, PE ve Mach-O incelemesi, SQLite kanıt defteri, 10 MCP aracı ve /reverse ile /decompile kipleri. Arşiv ve SHA256SUMS.txt; yalnızca statik ve kapalı kalan."
         },
         "facts": {
           "en": [
-            "M0 blueprint",
-            "Acid Lime #84CC16",
-            "No public binary"
+            "v0.1.0 release",
+            "Static-only M0",
+            "Linux x86_64 tarball"
           ],
           "tr": [
-            "M0 taslağı",
-            "Acid Lime #84CC16",
-            "Herkese açık ikili yok"
+            "v0.1.0 sürüm",
+            "Yalnızca statik M0",
+            "Linux x86_64 arşivi"
           ]
         },
         "alt": {
-          "en": "freverse card stamped BLUEPRINT: Tear down. Rebuild with proof. M0 architecture blueprint for evidence-backed reverse engineering and clean-room reconstruction in fcode. Acid Lime accent; no public repo or binary yet.",
-          "tr": "TASLAK damgalı freverse kartı: Parçala. Kanıtla yeniden kur. fcode içinde kanıta dayalı tersine mühendislik ve temiz oda yeniden kurma için M0 mimari taslağı. Acid Lime vurgu; henüz açık depo ya da ikili yok."
+          "en": "freverse card stamped PREVIEW RELEASE: Tear down. Rebuild with proof. v0.1.0 Linux x86_64 release with pure-Rust ELF, PE, and Mach-O inspection, SQLite evidence ledger, 10 MCP tools, /reverse plus /decompile modes, SHA256SUMS.txt, and a static-only fail-closed boundary.",
+          "tr": "ÖNİZLEME SÜRÜMÜ damgalı freverse kartı: Parçala. Kanıtla yeniden kur. v0.1.0 Linux x86_64 sürümü; saf Rust ELF, PE ve Mach-O incelemesi, SQLite kanıt defteri, 10 MCP aracı, /reverse ile /decompile kipleri, SHA256SUMS.txt ve yalnızca statik kapalı kalan sınır."
         }
       }
     }

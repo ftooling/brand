@@ -132,9 +132,9 @@
       "tag": null,
       "width": 1280,
       "height": 640,
-      "bytes": 81500,
-      "sha256": "10f5239ac4488e02ead7b8c22cb0cd317980881ecab35aa576493f37e37b2840",
-      "alt": "freverse card stamped BLUEPRINT: Tear down. Rebuild with proof. M0 architecture blueprint for evidence-backed reverse engineering and clean-room reconstruction in fcode. Acid Lime accent; no public repo or binary yet."
+      "bytes": 100108,
+      "sha256": "e8e7df9a6bb31b2de4e983239554c51db59d53310773f47e8376b0edcca0cc6f",
+      "alt": "freverse card stamped PREVIEW RELEASE: Tear down. Rebuild with proof. v0.1.0 Linux x86_64 release with pure-Rust ELF, PE, and Mach-O inspection, SQLite evidence ledger, 10 MCP tools, /reverse plus /decompile modes, SHA256SUMS.txt, and a static-only fail-closed boundary."
     },
     {
       "file": "social/freverse-og-en.png",
@@ -145,9 +145,9 @@
       "tag": null,
       "width": 1200,
       "height": 630,
-      "bytes": 80842,
-      "sha256": "e9b1962792edcbf0f1402432dcdab68687a0227733adb911fd8631e93ef79345",
-      "alt": "freverse card stamped BLUEPRINT: Tear down. Rebuild with proof. M0 architecture blueprint for evidence-backed reverse engineering and clean-room reconstruction in fcode. Acid Lime accent; no public repo or binary yet."
+      "bytes": 95947,
+      "sha256": "f0977251bfe0b5e62294ddc6e91b9049ce201ba3c4ca0c82382a09d230430654",
+      "alt": "freverse card stamped PREVIEW RELEASE: Tear down. Rebuild with proof. v0.1.0 Linux x86_64 release with pure-Rust ELF, PE, and Mach-O inspection, SQLite evidence ledger, 10 MCP tools, /reverse plus /decompile modes, SHA256SUMS.txt, and a static-only fail-closed boundary."
     },
     {
       "file": "social/freverse-og-tr.png",
@@ -158,9 +158,9 @@
       "tag": null,
       "width": 1200,
       "height": 630,
-      "bytes": 80786,
-      "sha256": "69c03085e49bd5f39d645aed9ed687363bdcf3eb6b31cf94ba32b90717dba78e",
-      "alt": "TASLAK damgalı freverse kartı: Parçala. Kanıtla yeniden kur. fcode içinde kanıta dayalı tersine mühendislik ve temiz oda yeniden kurma için M0 mimari taslağı. Acid Lime vurgu; henüz açık depo ya da ikili yok."
+      "bytes": 94231,
+      "sha256": "0a18c7a863aa68ef8d9fd1032e29a664d95240f938144d73a82e430edf62facd",
+      "alt": "ÖNİZLEME SÜRÜMÜ damgalı freverse kartı: Parçala. Kanıtla yeniden kur. v0.1.0 Linux x86_64 sürümü; saf Rust ELF, PE ve Mach-O incelemesi, SQLite kanıt defteri, 10 MCP aracı, /reverse ile /decompile kipleri, SHA256SUMS.txt ve yalnızca statik kapalı kalan sınır."
     },
     {
       "file": "social/fsecurity-github-social.png",
@@ -210,9 +210,9 @@
       "tag": null,
       "width": 1280,
       "height": 640,
-      "bytes": 88128,
-      "sha256": "b09421d8aeb788f8a2e4f7824de64fec8b30f67a9a19546bf41ddb97d451501f",
-      "alt": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fsecurity and fmath ship v0.1.0 preview releases, vertical-template is a v0.1.0 source template, freverse is M0."
+      "bytes": 87696,
+      "sha256": "be9bd8d96d9e9a4c8619f14b4487b2bc70368ce7ddd5ebfd4ab98d13a19c473e",
+      "alt": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fsecurity, fmath, and freverse ship v0.1.0 preview releases, vertical-template is a v0.1.0 source template."
     },
     {
       "file": "social/ftooling-og-en.png",
@@ -223,9 +223,9 @@
       "tag": null,
       "width": 1200,
       "height": 630,
-      "bytes": 90771,
-      "sha256": "88d500683dcf64eb123bf45f89702b7e8946a70c733f96cd5dd8f599ddb44517",
-      "alt": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fsecurity and fmath ship v0.1.0 preview releases, vertical-template is a v0.1.0 source template, freverse is M0."
+      "bytes": 89668,
+      "sha256": "10277d183088d1c882805e21be5f7fc977716d1ab786e7c458d57f8e639a40fa",
+      "alt": "ftooling card: Autonomous agent tools for the hard verticals. One native Rust core; fcode is shipped, fsecurity, fmath, and freverse ship v0.1.0 preview releases, vertical-template is a v0.1.0 source template."
     },
     {
       "file": "social/ftooling-og-tr.png",
@@ -236,9 +236,9 @@
       "tag": null,
       "width": 1200,
       "height": 630,
-      "bytes": 83218,
-      "sha256": "771e35c4d3e7396a727dea617a975a724feafb3754918a1a1bee8a74acb69464",
-      "alt": "ftooling kartı: Zorlu alanlar için otonom ajan araçları. Tek yerel Rust çekirdeği; fcode yayında, fsecurity ve fmath v0.1.0 önizleme sürümleri yayınlıyor, vertical-template v0.1.0 kaynak şablonu, freverse M0."
+      "bytes": 82238,
+      "sha256": "d8ee5f0a3ba121b6b2348f1fa9017bd2cf38e6deef85d2907160356083097619",
+      "alt": "ftooling kartı: Zorlu alanlar için otonom ajan araçları. Tek yerel Rust çekirdeği; fcode yayında, fsecurity, fmath ve freverse v0.1.0 önizleme sürümleri yayınlıyor, vertical-template v0.1.0 kaynak şablonu."
     },
     {
       "file": "social/vertical-template-github-social.png",
