@@ -1,6 +1,6 @@
 # ftooling Web System Contract
 
-Status: v1.1 (2026-12-24)
+Status: v1.2 (2026-12-24)
 Consumers: `ftooling/ftooling.github.io` (`https://ftooling.dev`) and `ftooling/fcode` docs (`https://ftooling.dev/fcode/`).
 
 This contract is the single source of truth for web layout, component geometry, motion, and the interactive product showcase. Tokens live in `tokens/tokens.css` (color, type, spacing, radii, product accent scopes) and `tokens/web-system.css` (web layout and component variables).
@@ -116,8 +116,8 @@ Both sites must share these measurements so navigating between `/` and `/fcode/`
 ## 8. Motion and reduced motion
 
 - Default duration `160ms`, easing `cubic-bezier(0.2, 0, 0, 1)`.
-- Animate only color, background-color, border-color, and opacity. No parallax, no scroll-jacking, no infinite loops.
-- Under `prefers-reduced-motion: reduce`: `scroll-behavior: auto`, transitions `none`, showcase replay reveals all steps instantly, wordmark swaps without fade (functionality stays).
+- Animate only color, background-color, border-color, opacity, and the small 1.015 hover-media scale. No parallax, no scroll-jacking, no infinite loops. User-activated hover or focus previews (section 11) are the single exception: they cycle only while active, have no autoplay, and pause and reset immediately on leave or blur.
+- Under `prefers-reduced-motion: reduce`: `scroll-behavior: auto`, transitions `none`, showcase replay reveals all steps instantly, hover surface cards keep stills and never play video, wordmark swaps without fade (functionality stays).
 - Ambient grid/glow effects never animate.
 
 ## 9. Content and truth rules
@@ -126,7 +126,47 @@ Both sites must share these measurements so navigating between `/` and `/fcode/`
 - Status honesty: `fcode` is shipped with cross-platform installers. `fsecurity`, `fmath`, and `freverse` publish Linux v0.1.0 preview release artifacts with `SHA256SUMS.txt`; other platforms build from source. `vertical-template` publishes a v0.1.0 source release with no binary assets. `freverse` v0.1.0 is static-only and fail-closed: artifacts are parsed as bytes and never executed, debugged, or emulated, and dynamic requests fail closed. Copy must match the shipped assets and platforms and keep release links honest.
 - Voice: direct, technical, evidence-first, dry humor. No banned hype phrases, no em dashes (U+2014), no emoji, no purple/violet/indigo gradients.
 
-## 10. Verification checklist for Wave 2 (`fcode/website`)
+## 10. Cross-site locale contract
+
+Shared state on `https://ftooling.dev`:
+- `localStorage["ftooling-locale"]` stores `"en"` or `"tr"`. This exact key is shared by the portal, the bilingual blog, and the `/fcode/` docs.
+- Every portal and blog page syncs the key from the URL on load: any `/tr` or `/tr/*` path writes `"tr"`; `/`, `/blog`, and `/blog/*` paths write `"en"`. Toggling EN/TR writes the target locale immediately before navigation.
+- Explicit URLs are never redirected away: `/tr/` stays Turkish, `/blog/` and `/tr/blog/` stay on their exact URL, and crawlers or bookmarks receive the URL they requested. Only the bare root `/` may honor a stored `"tr"` value and replace to `/tr/`.
+- Locale switcher pairs: `/` <-> `/tr/`; `/blog/` <-> `/tr/blog/`; `/blog/<slug>` <-> `/tr/blog/<slug>`; `/fcode/` <-> `/fcode/tr/` (docs owned by the fcode repository).
+
+Link rules:
+- Every anchor from ftooling.dev to fcode docs uses the active locale and `target="_self"` (same-tab full navigation, bypassing the VitePress SPA router): EN pages link to `https://ftooling.dev/fcode/...`, TR pages link to `https://ftooling.dev/fcode/tr/...` (for example `/fcode/tr/benchmarks`, `/fcode/tr/standards`, `/fcode/tr/security`).
+- GitHub, release notes, and other off-site destinations keep `target="_blank"` with `rel="noopener noreferrer"` and a screen-reader external label.
+- Blog posts follow the same rule: EN posts link to `/fcode/`, TR posts link to `/fcode/tr/`, always `target="_self"`.
+- Structured data URLs stay canonical on the English docs URL; locale carryover applies to anchors.
+
+## 11. Hover surface cards
+
+Reference implementation: `ftooling.github.io/.vitepress/theme/SurfaceCards.vue` and `SurfaceCard.vue` (`[data-surfaces]`, `[data-surface-card="desktop|terminal|swarm|verticals"]`).
+
+- Geometry: 4-up grid on desktop, 2-up at `max-width: 1040px`, 1-up at `max-width: 640px`; `8px` radius card, `1px` border, `16 / 10` media box, no shadows, no blur.
+- Rest state: first real capture frame (WebP, 720x450 or 540x338 crop, <= 60KB each) or the TUI still; `data-surface-active="false"`, `data-surface-frame="0"`; calm border.
+- Hover or keyboard focus (`@mouseenter`, `@focusin` on the card; the preview control is a real `<button class="surface-media">`): sets `data-surface-active="true"`, activates the accent dot, and either cycles real capture frames every 1700ms with a 260ms opacity crossfade and 1.015 scale, or starts the self-hosted TUI capture video.
+- Video contract: `<video muted loop playsinline preload="none" aria-hidden="true">` with WebM (VP9) first and MP4 (H.264) fallback, no poster attribute (the still image underneath is the poster), no audio track. The still is hidden only after `requestVideoFrameCallback` confirms a decoded frame. On leave or blur: pause, reset to 0, restore still. Never fetch video bytes before hover or focus.
+- Leave: hide the active frame, reset to frame 0, pause/reset video, `data-surface-active="false"`.
+- Touch: tapping the preview button activates; no autoplay on load.
+- Reduced motion and Save-Data: no frame cycling, no video playback, first still remains; active state still tracks interaction with zero transition.
+- Accessibility: preview button has an aria-label ("Preview the Desktop surface" / "{{name}} yüzeyini önizle"), focus-visible draws a 2px inset outline, all frames have descriptive alt text, inactive stacked images are `aria-hidden="true"`, caption text updates to the active frame label, no layout shift (images carry width/height).
+- Content: real v1.0.6 captures only. No fake UI, no stock art, no pan/zoom of a fictional interface. Every card links to the locale-correct fcode docs with `target="_self"`.
+- Budget: total hover-card media <= 350KB; currently 9 WebP frames (~130KB total), one WebP still, one 63KB MP4 and one 80KB WebM.
+
+## 12. Ecosystem logo strip
+
+Reference implementation: `ftooling.github.io/.vitepress/theme/EcosystemStrip.vue` and `LogoMark.vue` (`[data-ecosystem]`, `[data-logo]`).
+
+- Honest framing: label "Built on & works with" (TR: "Üzerine kurulu ve birlikte çalıştığı"), micro-label EN "Built on open standards and native Rust. Connects to 330+ model providers." and TR "Açık standartlar ve yerel Rust üzerine kurulu. 330+ model sağlayıcısına bağlanır." Never "Trusted by", "Sponsored by", "Partners", or implied endorsement.
+- Groups: Core & standards: Rust, SQLite, Tauri, Ratatui, MCP, ACP, Lean 4, Z3. Infrastructure & code signing: GitHub, Cloudflare, SignPath Foundation. Supported providers: OpenAI, Anthropic, Google Gemini / Vertex AI, Ollama. Providers note: "Selectable via /connect; no provider is enabled by default." SignPath note: "SignPath Foundation approved fcode for free open source code signing. Test signing is verified; production Authenticode activates once the HSM release certificate is issued."
+- Mark rendering: inline monochrome SVG in `currentColor` (`svg.logo-mark`, 16px in strip), no `<img>`, no external requests, no runtime CDN. Official paths from Simple Icons (CC0) for Rust, SQLite, Tauri, Ratatui, MCP, GitHub, Cloudflare, Anthropic, Google Gemini, Ollama; OpenAI mark from Wikimedia Commons; ACP mark from agentclientprotocol.com; SignPath mark from signpath.org; Lean 4 and Z3 marks drawn in-house as geometric symbols. Labels always accompany marks so identification is textual, not mark-only.
+- Color: rest `--ft-text-3` with `1px` `--ft-border` chips; hover (fine pointer only) moves chip to `--ft-text-1`, border `--ft-border-strong`, background `--ft-bg-soft`, and the mark to `--ft-accent-ink` with 150ms transitions. Works in Obsidian Dark and Bone Light through tokens only.
+- Accessibility: each item is a list entry with visible name text; SVGs are `aria-hidden="true"`; no focusable fake links; zero contrast regressions.
+- Tone: restrained single-band section inside the surfaces container, hairline separators, no marquee, no infinite animation.
+
+## 13. Verification checklist for Wave 2 (`fcode/website`)
 
 1. Import `tokens/web-system.css` or copy both token files verbatim; keep `--ft-web-*` names.
 2. Force VitePress navbar height `64px`, container width `1200px`, hairline bottom border, accent hover underline, and `30px` mark lockup.
