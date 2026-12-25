@@ -26,7 +26,7 @@ Canonical palette:
 | Sticky header | `64px` height, `1px` bottom border, background `--ft-bg`, `z-index: 50` |
 | Section padding | `clamp(3.75rem, 7vw, 6.5rem)` block; adjacent sections separated by a `1px` top border |
 | Hero layout | Top-aligned, spacious single-axis hero (`align-items: start`, no towering multi-widget side box). Primary CTAs and single copyable install command bar stay above `y=720px` on `1440x900` and `1280x720` in both EN and TR. |
-| Short desktop viewports (`min-width: 961px` and `max-height: 860px`) | Hero padding `2rem 2.25rem`, title `clamp(2.5rem, 4.7vw, 4rem)`, lead `1.0625rem / 1.55`, actions and lead margins `1.25rem` |
+| Surfaces section | Starts immediately below the hero with compact head spacing (`padding-top: clamp(1.25rem, 2.5vw, 2rem)`, head margin `1.15rem`) so the 4-card preview tops enter the `1440x900` fold. |
 | Turkish uppercase hygiene (`lang="tr"`) | Never apply CSS `text-transform: uppercase` to English brand, product, OS, or technical identifiers (`fsecurity`, `Linux`, `macOS`, `Windows`, `Tauri`, `Ratatui`, `Signal Red`, `Vertical Pack`) on Turkish pages; write explicit ASCII casing or scope `lang="en"` so browsers never produce Turkish dotted `İ`. |
 | Section numbering | Strictly monotonic (`01`, `02`, `03`, `04`, `05`, `06`, `07`) on both `/` and `/fcode/`. |
 | Tablet breakpoint | `max-width: 960px` collapses to one column, hides inline nav, shows 44px menu button |
@@ -177,3 +177,36 @@ Reference implementation: `ftooling.github.io/.vitepress/theme/EcosystemStrip.vu
 5. Keep body/mono type scale from `tokens.css`; self-host fonts under `/fcode/fonts/` with the same `@font-face` weights.
 6. If embedding a showcase or product panel, implement the DOM, accessibility, reduced-motion, and geometry contract in section 6 exactly.
 7. Run overflow, contrast, reduced-motion, and zero-third-party checks at 1280x720, 1440x900, 1920x1080, and 390x844 in dark and light themes.
+
+## 14. Hero, 4-card hover showcase, 40/60 command explorer, and ecosystem strip (v1.3)
+
+### Hero and install bar
+- Both `ftooling.dev` (`/`, `/tr/`) and `ftooling.dev/fcode/` (`/fcode/`, `/fcode/tr/`) use a single top-aligned hero column (`align-items: start`, no right-column God Card). No dead vertical void above the eyebrow.
+- Hero contents in order: mono eyebrow (truthful release status), bold Archivo H1, concise 1-2 line lead, primary and ghost CTAs, single copyable install command bar (`.hero-install`) with OS tabs `macOS / Linux` | `Windows` and copy feedback, then stable and prerelease release badges (`v1.0.6` stable, `v1.0.7-rc.2` prerelease when referenced).
+- Fold contract: primary CTA bottom is above `y=460px` at `1440x900` and above `y=720px` at `1280x720`; install bar bottom is above `y=720px` on both desktop viewports in EN and TR.
+
+### Dedicated 4-card hover surface showcase
+- Located immediately below the hero (Band 1). Desktop is a 4-column equal-width grid, tablet 2x2, mobile 1x4.
+- Every card has a fixed single-line header row (`.surface-top`, minimum height `46px`, nowrap short meta labels) so all four preview frames share the same top `y` coordinate (tolerance `<= 2px`).
+- Media frame uses `aspect-ratio: 16 / 10`, a crisp resting poster image, and no caption ellipsis (`text-overflow: clip`, wrapping allowed, zero clipped text).
+- Hover/focus video markup: `<video muted loop playsinline preload="metadata">` with real non-empty WebM and MP4 `<source src>` elements; metadata loads on demand, hover/focus calls `load()` when needed and plays with zero error, leaving pauses and resets to `0`. Under `prefers-reduced-motion: reduce` and Save-Data the still remains and video stays paused.
+- Remove UI-mechanic meta copy such as "The capture plays only after you point at it." No orphan thumbnail grids.
+- TUI media visuals are synced across both sites from the shared v1.0.7-rc.2 capture set (`tui-welcome.{png,gif,webp,webm,mp4}`).
+
+### Dedicated balanced 40/60 tabbed command explorer
+- Lives in its own section separate from the hero (Band 2), never inside the hero grid.
+- Two-column layout: 40% selector/context rail (`showcase-rail`: tablist, active product name/status/role/summary, replay and copy controls, links) and 60% terminal panel (`showcase-panel`: terminal bar, steps, terminal footer, source note).
+- Tabs: `fcode`, `fsecurity`, `fmath`, `freverse`; roving tabindex with ArrowLeft, ArrowRight, Home, and End. Single terminal surface, per-step copy, active-command-set copy, expanded Replay control, and truthful status badge (`Stable · v1.0.6`, `Preview · v0.1.0`). No thumbnail grid.
+
+### Monochrome ecosystem strip
+- Separate full-width section with 1px architectural hairline framing. Group titles align with numbered-section kicker styling.
+- Real monochrome inline SVG marks in `currentColor` inside hairline tiles (no pill clouds, no gradients): Core & standards: Rust, SQLite, Tauri, Ratatui, MCP, ACP, Lean 4, Z3, OpenTelemetry. Infrastructure & code signing: GitHub, GitHub Actions, Cloudflare, SignPath Foundation. Supported providers: OpenAI, Anthropic, Google Gemini / Vertex AI, Ollama.
+- TR label: "Altyapı ve uyumlu standartlar". No fake customer or sponsor claims.
+
+### Turkish uppercase hygiene rule
+- Never apply locale-sensitive CSS `text-transform: uppercase` to ASCII brand, OS, protocol, or technical identifiers on Turkish pages. Under `html[lang^="tr"]`, force `text-transform: none` on `.mono-label`, `.kicker`, `.terminal-meta`, `.status-stamp`, `.showcase-tab`, `.hero-install-tab`, `.hero-copy-btn`, `.status-pill`, table headers (`th`, `.facts-table thead th`), and related mono control labels; author copy displays proper casing (`macOS / Linux / Windows`, `Tauri v2`, `Ratatui TUI`, `Signal Red`, `fsecurity`, `Vertical Pack v2`) explicitly instead of relying on locale-sensitive uppercasing. Rendered pages must contain zero dotted `İ` in ASCII tokens (`FSECURİTY`, `LİNUX`, `WİNDOWS`, `TAURİ`, `RATATUİ`, `SİGNAL`, `VERTİCAL`).
+
+### Turkish release badge and section numbering hygiene
+- Turkish status labels use `Kararlı sürüm` (not `Yayında`) and captions use natural product copy.
+- Portal numbered sections run monotonically `01`..`07` (01 Architecture, 02 Products, 03 Operating rules, 04 Evidence, 05 Name and brand, 06 At a glance, 07 FAQ). fcode home sections run monotonically `01`..`07` (01 Surfaces, 02 Architecture, 03 Shipped, 04 Install, 05 Benchmarks, 06 Vertical Packs, 07 Open Standards); About the name is unnumbered.
+- Benchmark tables normalize install size and RSS to MiB, mark unmeasured shim package sizes as `N/A` with a matching footnote, and highlight the `fcode` row with a Signal Red left rule.
