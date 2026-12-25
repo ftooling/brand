@@ -16,7 +16,7 @@ reviews:
         Do not introduce purple, violet, or indigo gradients.
     - path: "marks/**/*.svg"
       instructions: |
-        Keep SVGs clean, crisp, minimal, and free of embedded raster data, scripts, or external URLs.
+        Keep SVGs clean, crisp, minimal, and free of embedded raster data, scripts, or external resource references (standard xmlns namespace identifiers such as `http://www.w3.org/2000/svg` are allowed).
     - path: "docs/WEB_SYSTEM.md"
       instructions: |
         Keep geometry, spacing, Turkish uppercase hygiene, hover-media, and accessibility contracts consistent with the shipped site implementations.
