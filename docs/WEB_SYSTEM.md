@@ -1,6 +1,6 @@
 # ftooling Web System Contract
 
-Status: v1.2 (2026-12-24)
+Status: v1.3 (2026-12-25)
 Consumers: `ftooling/ftooling.github.io` (`https://ftooling.dev`) and `ftooling/fcode` docs (`https://ftooling.dev/fcode/`).
 
 This contract is the single source of truth for web layout, component geometry, motion, and the interactive product showcase. Tokens live in `tokens/tokens.css` (color, type, spacing, radii, product accent scopes) and `tokens/web-system.css` (web layout and component variables).
@@ -25,8 +25,10 @@ Canonical palette:
 | Container | `max-width: calc(1200px + 2 * var(--ft-gutter))`, centered, `padding-inline: clamp(1rem, 3vw, 2rem)` |
 | Sticky header | `64px` height, `1px` bottom border, background `--ft-bg`, `z-index: 50` |
 | Section padding | `clamp(3.75rem, 7vw, 6.5rem)` block; adjacent sections separated by a `1px` top border |
-| Hero grid | `minmax(0, 1.12fr) minmax(0, 0.88fr)`, gap `clamp(2rem, 5vw, 4.5rem)`, padding block `clamp(3.5rem, 7vw, 6.5rem)` top and `clamp(3.25rem, 6vw, 5.5rem)` bottom |
+| Hero layout | Top-aligned, spacious single-axis hero (`align-items: start`, no towering multi-widget side box). Primary CTAs and single copyable install command bar stay above `y=720px` on `1440x900` and `1280x720` in both EN and TR. |
 | Short desktop viewports (`min-width: 961px` and `max-height: 860px`) | Hero padding `2rem 2.25rem`, title `clamp(2.5rem, 4.7vw, 4rem)`, lead `1.0625rem / 1.55`, actions and lead margins `1.25rem` |
+| Turkish uppercase hygiene (`lang="tr"`) | Never apply CSS `text-transform: uppercase` to English brand, product, OS, or technical identifiers (`fsecurity`, `Linux`, `macOS`, `Windows`, `Tauri`, `Ratatui`, `Signal Red`, `Vertical Pack`) on Turkish pages; write explicit ASCII casing or scope `lang="en"` so browsers never produce Turkish dotted `İ`. |
+| Section numbering | Strictly monotonic (`01`, `02`, `03`, `04`, `05`, `06`, `07`) on both `/` and `/fcode/`. |
 | Tablet breakpoint | `max-width: 960px` collapses to one column, hides inline nav, shows 44px menu button |
 | Mobile breakpoint | `max-width: 560px` stacks actions and uses one-column grids; zero horizontal document overflow at 390px |
 
@@ -144,23 +146,23 @@ Link rules:
 
 Reference implementation: `ftooling.github.io/.vitepress/theme/SurfaceCards.vue` and `SurfaceCard.vue` (`[data-surfaces]`, `[data-surface-card="desktop|terminal|swarm|verticals"]`).
 
-- Geometry: 4-up grid on desktop, 2-up at `max-width: 1040px`, 1-up at `max-width: 640px`; `8px` radius card, `1px` border, `16 / 10` media box, no shadows, no blur.
-- Rest state: first real capture frame (WebP, 720x450 or 540x338 crop, <= 60KB each) or the TUI still; `data-surface-active="false"`, `data-surface-frame="0"`; calm border.
+- Geometry: full-width 4-up grid immediately below the hero on desktop, 2-up at `max-width: 1040px`, 1-up at `max-width: 640px`; `8px` radius card, `1px` border, `16 / 10` media box, no shadows, no blur. All 4 card headers and footers stay single-line so preview frames align to the exact same top `y` coordinate and captions never truncate with ellipses.
+- Rest state: first real capture frame (WebP, 720x450 or 540x338 crop, <= 60KB each) or the Obsidian Dark + Signal Red TUI still; `data-surface-active="false"`, `data-surface-frame="0"`; calm border.
 - Hover or keyboard focus (`@mouseenter`, `@focusin` on the card; the preview control is a real `<button class="surface-media">`): sets `data-surface-active="true"`, activates the accent dot, and either cycles real capture frames every 1700ms with a 260ms opacity crossfade and 1.015 scale, or starts the self-hosted TUI capture video.
-- Video contract: `<video muted loop playsinline preload="none" aria-hidden="true">` with WebM (VP9) first and MP4 (H.264) fallback, no poster attribute (the still image underneath is the poster), no audio track. The still is hidden only after `requestVideoFrameCallback` confirms a decoded frame. On leave or blur: pause, reset to 0, restore still. Never fetch video bytes before hover or focus.
+- Video contract: `<video muted loop playsinline preload="metadata" aria-hidden="true">` with populated `<source src>` (WebM VP9 first, MP4 H.264 fallback), no audio track. Live QA asserts non-empty `<source src>`, `readyState >= 2`, `currentTime > 0` during hover, and clean pause/reset to 0 on leave or blur.
 - Leave: hide the active frame, reset to frame 0, pause/reset video, `data-surface-active="false"`.
 - Touch: tapping the preview button activates; no autoplay on load.
 - Reduced motion and Save-Data: no frame cycling, no video playback, first still remains; active state still tracks interaction with zero transition.
 - Accessibility: preview button has an aria-label ("Preview the Desktop surface" / "{{name}} yüzeyini önizle"), focus-visible draws a 2px inset outline, all frames have descriptive alt text, inactive stacked images are `aria-hidden="true"`, caption text updates to the active frame label, no layout shift (images carry width/height).
-- Content: real v1.0.6 captures only. No fake UI, no stock art, no pan/zoom of a fictional interface. Every card links to the locale-correct fcode docs with `target="_self"`.
-- Budget: total hover-card media <= 350KB; currently 9 WebP frames (~130KB total), one WebP still, one 63KB MP4 and one 80KB WebM.
+- Content: real captures only (`v1.0.6` desktop/swarm/verticals and `v1.0.7-rc.2` Obsidian Dark + Signal Red TUI). No fake UI, no stock art, no pan/zoom of a fictional interface, no UI-mechanics meta copy. Every card links to the locale-correct fcode docs with `target="_self"`.
+- Budget: total hover-card media <= 350KB; every image/video must pass `scripts/media-gate.mjs` (non-blank, variance `std >= 0.025`, `colors >= 16`, animation frame delta, Signal Red check on `tui-welcome.png`).
 
 ## 12. Ecosystem logo strip
 
 Reference implementation: `ftooling.github.io/.vitepress/theme/EcosystemStrip.vue` and `LogoMark.vue` (`[data-ecosystem]`, `[data-logo]`).
 
 - Honest framing: label "Built on & works with" (TR: "Üzerine kurulu ve birlikte çalıştığı"), micro-label EN "Built on open standards and native Rust. Connects to 330+ model providers." and TR "Açık standartlar ve yerel Rust üzerine kurulu. 330+ model sağlayıcısına bağlanır." Never "Trusted by", "Sponsored by", "Partners", or implied endorsement.
-- Groups: Core & standards: Rust, SQLite, Tauri, Ratatui, MCP, ACP, Lean 4, Z3. Infrastructure & code signing: GitHub, Cloudflare, SignPath Foundation. Supported providers: OpenAI, Anthropic, Google Gemini / Vertex AI, Ollama. Providers note: "Selectable via /connect; no provider is enabled by default." SignPath note: "SignPath Foundation approved fcode for free open source code signing. Test signing is verified; production Authenticode activates once the HSM release certificate is issued."
+- Groups: Core & standards: Rust, SQLite, Tauri, Ratatui, MCP, ACP, Lean 4, Z3, OpenTelemetry. Infrastructure & code signing: GitHub, GitHub Actions, Cloudflare, SignPath Foundation. Supported providers: OpenAI, Anthropic, Google Gemini / Vertex AI, Ollama (17 inline monochrome SVG marks). Providers note: "Selectable via /connect; no provider is enabled by default." SignPath note: "SignPath Foundation approved fcode for free open source code signing. Test signing is verified; production Authenticode activates once the HSM release certificate is issued."
 - Mark rendering: inline monochrome SVG in `currentColor` (`svg.logo-mark`, 16px in strip), no `<img>`, no external requests, no runtime CDN. Official paths from Simple Icons (CC0) for Rust, SQLite, Tauri, Ratatui, MCP, GitHub, Cloudflare, Anthropic, Google Gemini, Ollama; OpenAI mark from Wikimedia Commons; ACP mark from agentclientprotocol.com; SignPath mark from signpath.org; Lean 4 and Z3 marks drawn in-house as geometric symbols. Labels always accompany marks so identification is textual, not mark-only.
 - Color: rest `--ft-text-3` with `1px` `--ft-border` chips; hover (fine pointer only) moves chip to `--ft-text-1`, border `--ft-border-strong`, background `--ft-bg-soft`, and the mark to `--ft-accent-ink` with 150ms transitions. Works in Obsidian Dark and Bone Light through tokens only.
 - Accessibility: each item is a list entry with visible name text; SVGs are `aria-hidden="true"`; no focusable fake links; zero contrast regressions.
